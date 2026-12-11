@@ -101,7 +101,8 @@ jobs:
           fi
           grep -q 'applicationId = "com.zigzag4you.pflite"' app/build.gradle.kts
           grep -q 'namespace = "com.zigzag4you.personalfinance"' app/build.gradle.kts
-          # Shared repository docs/scripts may retain FINCORE history; do not treat them as PFLITE identity.\n          echo "PFLITE_SOURCE_SHA=$actual_sha" >> "$GITHUB_ENV"
+          # Shared repository docs/scripts may retain FINCORE history; do not treat them as PFLITE identity.
+          echo "PFLITE_SOURCE_SHA=$actual_sha" >> "$GITHUB_ENV"
 
       - name: Set up JDK 17
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.2.2
