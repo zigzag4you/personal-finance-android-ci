@@ -9,3 +9,4 @@ Cost: Standard ubuntu-24.04 GitHub-hosted runner only; no larger runner, paid se
 Workflow correction: SDK license acceptance now tolerates the expected yes-pipe SIGPIPE while preserving sdkmanager exit status; JVM/instrumentation summaries run only after their respective test tasks succeed.
 Workflow correction: install Android SDK command-line tools through pinned android-actions/setup-android; install API 37 and build-tools 37.0.0 with sdkmanager.
 Workflow correction: repaired multiline YAML insertion; JVM and instrumentation summaries are gated on their corresponding tasks; removed shell command-substitution hazards from summary text.
+Workflow correction: Android 17 API 37 is distributed under SDK package platforms;android-37.0; install that package and provide android-37 compatibility alias for AGP's compileSdk lookup.
