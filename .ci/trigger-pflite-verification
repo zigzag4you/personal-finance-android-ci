@@ -8,3 +8,4 @@ Privacy: private source checkout is ephemeral; no source, APK, test reports or o
 Cost: Standard ubuntu-24.04 GitHub-hosted runner only; no larger runner, paid service, or spending-limit change.
 Workflow correction: SDK license acceptance now tolerates the expected yes-pipe SIGPIPE while preserving sdkmanager exit status; JVM/instrumentation summaries run only after their respective test tasks succeed.
 Workflow correction: install Android SDK command-line tools through pinned android-actions/setup-android; install API 37 and build-tools 37.0.0 with sdkmanager.
+Workflow correction: repaired multiline YAML insertion; JVM and instrumentation summaries are gated on their corresponding tasks; removed shell command-substitution hazards from summary text.
