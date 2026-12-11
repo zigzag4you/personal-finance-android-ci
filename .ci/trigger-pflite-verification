@@ -1,4 +1,4 @@
-Run PFLITE verification against private source 4c407cd54cbb51a4240fdbd024fef9a873c48f2d.
+Run PFLITE verification against private source 33261ed014624138e8676f7d010680bc7d6033a5.
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
 Source branch: product/pflite-native-android.
@@ -13,3 +13,4 @@ Workflow correction: Android 17 API 37 is distributed under SDK package platform
 Workflow correction: PFLITE no longer executes the inherited FINCORE Quality Guardian inventory suite; its FINCORE-specific historical counts are not PFLITE test inventory. PFLITE uses its own Gradle JVM and Android instrumentation suites.
 Source correction: AGP 9.5.1 stable; Gradle 9.8.2; compileSdk 37; Build Tools 36.0.0; JDK 17.
 Source correction: English setup hint no longer contains an unescaped apostrophe; Arabic copy unchanged.
+Source correction: three Kotlin/Compose compile defects fixed; PFLITE incident records Q-0005 to Q-0007 and runbook updated. Re-run full verification.
