@@ -43,7 +43,7 @@ Do not claim migration tests passed until the corrected run completes successful
 
 - No application source, source archives, source-bearing caches, or source-bearing artifacts are committed or uploaded here.
 - No credentials, signing keys, personal financial data, production databases, or real backups are stored here.
-- Cross-repository credentials must be read-only and restricted to the single private application repository.
+- The private-source checkout credential remains read-only and restricted to the single private application repository. A separate, optional PFLITE delivery credential may have `Contents: read and write` only on that same private repository; it is used only after all verification gates pass, and only to write the APK plus its checksum manifest to a dedicated private delivery branch.
 - Never expose tokens in logs, URLs, shell tracing, caches, artifacts, or job summaries.
 - Never execute untrusted pull-request code while a private-source credential is available.
 - Third-party Actions are pinned to full commit SHAs.
@@ -93,3 +93,24 @@ Run #15 (`48803233150`, job `150046573896`) tested private source SHA `e637722bf
 - Workflow timeout configuration is now 135 minutes for the emulator/instrumentation step and 165 minutes for the job. This is a configuration-only commit; the source-pin trigger was not changed and no run was dispatched.
 - Current PFLITE source HEAD: `0065f501b0890e54675d4eda3e213412ee0ecd4b`. The test-only fixes have not been run. Next verification requires explicit authorization and must report complete nonempty JUnit XML with zero failures/skips.
 - Room schema v4-v6 recovery remains a separate manual workflow requiring separate authorization. No APK is retained or uploaded; private delivery remains unresolved.
+
+
+## Private PFLITE APK delivery — 2026-12-11
+
+The PFLITE verification workflow now supports a private-repository-only APK delivery path. It never uploads an APK or source-bearing artifact to this public CI repository.
+
+- Destination repository: `zigzag4you/personal-finance-android` (must remain private).
+- Dedicated orphan delivery branch: `delivery/pflite-internal-apk` (contains delivery files only, not a second copy of application source).
+- Destination folder: `releases/internal/`.
+- Each successful verified build is stored as `PFLITE-debug-<source-SHA>.apk` with a matching JSON manifest containing the exact source SHA, workflow run, byte size and SHA-256.
+- Delivery runs only after the JVM, lint, APK assembly, Android instrumentation and fail-closed JUnit report gate all succeed.
+- APKs larger than 90 MiB are rejected before any private-repository write.
+- The existing `PRIVATE_REPO_READ_TOKEN` remains read-only and is never used for delivery.
+
+### One-time credential setup
+
+The repository owner must create a fine-grained personal access token restricted to `zigzag4you/personal-finance-android`, with repository permission `Contents: Read and write` (and the mandatory metadata read access), then add it as the Actions repository secret `PFLITE_PRIVATE_REPO_WRITE_TOKEN` in this public CI controller repository. Do not paste the token into chat, source files, workflow YAML, URLs or logs. The workflow checks only whether the secret is present; it never prints its value. If the secret is absent, verification continues but private APK delivery is skipped.
+
+The delivery token is exposed only to the post-verification delivery step, not to Gradle, application tests or emulator instrumentation. The delivery step writes to the private repository's dedicated branch; it does not change repository visibility, create a GitHub Release, or publish an APK in this public CI repository.
+
+The workflow implementation is in `.github/workflows/pflite-verification.yml`. Its delivery path has been configured but is not active until the owner adds the secret and a complete verification run succeeds.
