@@ -239,11 +239,107 @@ jobs:
           set -euo pipefail
           python3 "$GITHUB_WORKSPACE/ci-control/scripts/summarize_android_test_reports.py" app/build/outputs/androidTest-results "$ANDROID_STEP_OUTCOME"
 
+      - name: Check private APK delivery credential
+        id: delivery_token
+        if: always()
+        shell: bash
+        env:
+          PRIVATE_DELIVERY_TOKEN: ${{ secrets.PFLITE_PRIVATE_REPO_WRITE_TOKEN }}
+        run: |
+          set +x
+          if [ -n "${PRIVATE_DELIVERY_TOKEN}" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Private APK delivery credential is configured; value was not inspected or printed."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Private APK delivery is not configured yet; verification will continue without publishing an APK."
+          fi
+
+      - name: Commit verified APK to private delivery branch
+        id: private_delivery
+        if: success() && steps.delivery_token.outputs.enabled == 'true'
+        working-directory: private-source
+        shell: bash
+        env:
+          PRIVATE_DELIVERY_TOKEN: ${{ secrets.PFLITE_PRIVATE_REPO_WRITE_TOKEN }}
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          set +x
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          size="$(stat -c '%s' "$apk")"
+          if [ "$size" -gt 94371840 ]; then
+            echo "::error::APK exceeds the 90 MiB private Git repository delivery safety limit."
+            exit 1
+          fi
+
+          delivery_dir="$RUNNER_TEMP/pflite-private-delivery"
+          mkdir -p "$delivery_dir"
+          cp "$apk" "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk"
+          apk_sha256="$(sha256sum "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk" | awk '{print $1}')"
+          export APK_SHA256="$apk_sha256"
+          export APK_FILENAME="PFLITE-debug-$SOURCE_SHA.apk"
+          export RUN_ID RUN_URL SOURCE_SHA
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          data = {
+              "product": "PFLITE",
+              "application_id": "com.zigzag4you.pflite",
+              "build_variant": "debug",
+              "source_repository": "zigzag4you/personal-finance-android",
+              "source_branch": "product/pflite-native-android",
+              "source_sha": os.environ["SOURCE_SHA"],
+              "apk_filename": os.environ["APK_FILENAME"],
+              "apk_sha256": os.environ["APK_SHA256"],
+              "apk_size_bytes": os.path.getsize(os.path.join(os.environ["RUNNER_TEMP"], "pflite-private-delivery", os.environ["APK_FILENAME"])),
+              "ci_repository": "zigzag4you/personal-finance-android-ci",
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "delivery_branch": "delivery/pflite-internal-apk",
+              "created_at_utc": datetime.now(timezone.utc).isoformat()
+          }
+          path = os.path.join(os.environ["RUNNER_TEMP"], "pflite-private-delivery", "PFLITE-debug-" + os.environ["SOURCE_SHA"] + ".json")
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+              f.write("\\n")
+          PY
+
+          delivery_branch="delivery/pflite-internal-apk"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PRIVATE_DELIVERY_TOKEN" | base64 -w0)"
+          git config user.name "PFLITE CI Delivery"
+          git config user.email "pflite-ci-delivery@users.noreply.github.com"
+          remote_ref="$(git -c http.extraheader="$auth_header" ls-remote origin "refs/heads/$delivery_branch")"
+          if [ -n "$remote_ref" ]; then
+            git -c http.extraheader="$auth_header" fetch --no-tags origin "refs/heads/$delivery_branch:refs/remotes/origin/$delivery_branch"
+            git checkout -B "$delivery_branch" "refs/remotes/origin/$delivery_branch"
+          else
+            git checkout --orphan "$delivery_branch"
+            git rm -rf --cached . >/dev/null 2>&1 || true
+            git clean -fdx
+          fi
+
+          mkdir -p releases/internal
+          cp "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk" releases/internal/
+          cp "$delivery_dir/PFLITE-debug-$SOURCE_SHA.json" releases/internal/
+          git add -f "releases/internal/PFLITE-debug-$SOURCE_SHA.apk" "releases/internal/PFLITE-debug-$SOURCE_SHA.json"
+          git commit -m "delivery(pflite): store verified debug APK $SOURCE_SHA"
+          git -c http.extraheader="$auth_header" push origin "HEAD:refs/heads/$delivery_branch"
+          unset PRIVATE_DELIVERY_TOKEN auth_header
+          echo "Private APK committed to $delivery_branch at releases/internal/PFLITE-debug-$SOURCE_SHA.apk"
+          echo "delivery_branch=$delivery_branch" >> "$GITHUB_OUTPUT"
+          echo "apk_sha256=$apk_sha256" >> "$GITHUB_OUTPUT"
+
       - name: Record exact-source verification summary
         if: always()
         shell: bash
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          DELIVERY_TOKEN_AVAILABLE: ${{ steps.delivery_token.outputs.enabled }}
+          DELIVERY_STEP_OUTCOME: ${{ steps.private_delivery.outcome }}
         run: |
           {
             echo "## PFLITE verification"
@@ -253,7 +349,14 @@ jobs:
             echo "- Source SHA: $SOURCE_SHA"
             echo "- CI repository: zigzag4you/personal-finance-android-ci"
             echo "- Runner: ubuntu-24.04 (standard GitHub-hosted runner)"
-            echo "- APK assembly is executed, but no APK or source-bearing artifact is uploaded from this public repository."
+            echo "- No APK or source-bearing artifact is uploaded to this public CI repository."
+            echo "- Private APK delivery credential configured: ${DELIVERY_TOKEN_AVAILABLE:-false}"
+            echo "- Private APK delivery step outcome: ${DELIVERY_STEP_OUTCOME:-not-run}"
+            if [ "${DELIVERY_STEP_OUTCOME:-}" = "success" ]; then
+              echo "- Private APK location: zigzag4you/personal-finance-android, branch delivery/pflite-internal-apk, folder releases/internal/"
+            else
+              echo "- Private APK delivery is pending credential setup or a successful verification run."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Remove private checkout and source-bearing build state
