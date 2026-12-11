@@ -213,14 +213,14 @@ jobs:
           echo "Room schema export filenames:"
           schema_dir="app/schemas/com.zigzag4you.personalfinance.persistence.room.FinanceDatabase"
           if [ -d "$schema_dir" ]; then
-            find "$schema_dir" -maxdepth 1 -type f -name '*.json' -printf '%f %s bytes\\n' | sort -V
+            find "$schema_dir" -maxdepth 1 -type f -name '*.json' -printf '%f %s bytes\n' | sort -V
           else
             echo "No Room schema export directory found."
           fi
           echo "Android test report files:"
           for dir in app/build/outputs/androidTest-results app/build/reports/androidTests app/build/outputs/connected_android_test_additional_output; do
             if [ -d "$dir" ]; then
-              find "$dir" -type f \\( -name '*.xml' -o -name '*.html' -o -name '*.txt' \\) -printf '%p %s bytes\\n' | head -n 100
+              find "$dir" -type f \( -name '*.xml' -o -name '*.html' -o -name '*.txt' \) -printf '%p %s bytes\n' | head -n 100
             fi
           done
 
