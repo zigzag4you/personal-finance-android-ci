@@ -1,0 +1,260 @@
+name: PFLITE native Android verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .ci/trigger-pflite-verification
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pflite-native-verification
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: PFLITE build, JVM tests, lint and Room instrumentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    steps:
+      - name: Verify private source credential is configured
+        shell: bash
+        env:
+          PRIVATE_SOURCE_TOKEN: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
+        run: |
+          set +x
+          if [ -z "${PRIVATE_SOURCE_TOKEN}" ]; then
+            echo "::error::PRIVATE_REPO_READ_TOKEN is missing or unavailable."
+            exit 1
+          fi
+          unset PRIVATE_SOURCE_TOKEN
+          echo "Private-source credential is configured; value was not inspected or printed."
+
+      - name: Checkout public CI control files
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: ci-control
+          persist-credentials: false
+          submodules: false
+          lfs: false
+          clean: true
+
+      - name: Resolve and validate exact PFLITE source SHA
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          trigger="ci-control/.ci/trigger-pflite-verification"
+          source_line="$(head -n 1 "$trigger")"
+          prefix="Run PFLITE verification against private source "
+          if [[ "$source_line" != "$prefix"* ]]; then
+            echo "::error::PFLITE trigger does not contain the required source pin."
+            exit 1
+          fi
+          source_sha="${source_line#"$prefix"}"
+          if [ "${#source_sha}" -ne 41 ] || [ "${source_sha: -1}" != "." ]; then
+            echo "::error::Source pin must contain a 40-character SHA and final period."
+            exit 1
+          fi
+          source_sha="${source_sha%.}"
+          if [[ ! "$source_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid PFLITE source SHA."
+            exit 1
+          fi
+          count="$(grep -c 'Run PFLITE verification against private source ' "$trigger" || true)"
+          if [ "$count" -ne 1 ]; then
+            echo "::error::PFLITE trigger must contain exactly one source pin."
+            exit 1
+          fi
+          echo "Pinned PFLITE source SHA: $source_sha"
+          echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout exact private PFLITE source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: zigzag4you/personal-finance-android
+          ref: ${{ steps.source.outputs.sha }}
+          token: ${{ secrets.PRIVATE_REPO_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+          submodules: false
+          lfs: false
+          clean: true
+
+      - name: Verify checkout identity and PFLITE application identity
+        working-directory: private-source
+        shell: bash
+        env:
+          EXPECTED_SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          if [ "$actual_sha" != "$EXPECTED_SOURCE_SHA" ]; then
+            echo "::error::Private checkout SHA does not match the requested PFLITE source pin."
+            exit 1
+          fi
+          grep -q 'applicationId = "com.zigzag4you.pflite"' app/build.gradle.kts
+          grep -q 'namespace = "com.zigzag4you.personalfinance"' app/build.gradle.kts
+          if grep -R -n -E 'Run full FINCORE verification|FINCORE verification' . --exclude-dir=.git --exclude='*.md'; then
+            echo "::error::FINCORE-specific verification instructions leaked into the PFLITE checkout."
+            exit 1
+          fi
+          echo "PFLITE_SOURCE_SHA=$actual_sha" >> "$GITHUB_ENV"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.2.2
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK 37 and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [ ! -d "$sdk_root/cmdline-tools" ]; then
+            echo "::error::Android SDK command-line tools are missing from the standard runner image."
+            exit 1
+          fi
+          sdkmanager="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          if [ -z "$sdkmanager" ]; then
+            echo "::error::sdkmanager was not found."
+            exit 1
+          fi
+          yes | "$sdkmanager" --licenses >/dev/null
+          "$sdkmanager" "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "$sdk_root/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Run PFLITE repository quality tests
+        working-directory: private-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          if [ -d scripts ]; then
+            python3 -m unittest discover -s scripts -p 'test_*.py' -v
+          fi
+
+      - name: Run PFLITE JVM tests, lint and debug APK assembly
+        working-directory: private-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --no-build-cache --stacktrace
+
+      - name: Summarize JVM test results
+        if: always()
+        working-directory: private-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          reports = sorted(Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"))
+          if not reports:
+              print("::error::No PFLITE JVM JUnit reports were produced.")
+              raise SystemExit(1)
+          total = failed = skipped = 0
+          for report in reports:
+              root = ET.parse(report).getroot()
+              for case in root.findall(".//testcase"):
+                  total += 1
+                  if case.find("skipped") is not None:
+                      skipped += 1
+                  issue = case.find("failure")
+                  if issue is None:
+                      issue = case.find("error")
+                  if issue is not None:
+                      failed += 1
+                      print(f"JVM_FAILURE {case.attrib.get('classname')}.{case.attrib.get('name')}: {(issue.attrib.get('message') or '')[:300]}")
+          print(f"PFLITE_JVM_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
+          if total == 0 or failed or skipped:
+              raise SystemExit(1)
+          PY
+
+      - name: Run PFLITE Android instrumentation on Google ATD
+        timeout-minutes: 35
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_atd
+          arch: x86_64
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-boot-timeout: 1200
+          disable-animations: true
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim
+          working-directory: private-source
+          script: bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace
+
+      - name: Summarize Android instrumentation results
+        if: always()
+        working-directory: private-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          reports = sorted(Path("app/build/outputs/androidTest-results").rglob("*.xml"))
+          if not reports:
+              print("::error::No PFLITE Android instrumentation JUnit reports were produced.")
+              raise SystemExit(1)
+          total = failed = skipped = 0
+          for report in reports:
+              try:
+                  root = ET.parse(report).getroot()
+              except (OSError, ET.ParseError) as exc:
+                  print(f"::error::Invalid Android test report {report}: {exc}")
+                  raise SystemExit(1)
+              for case in root.iter("testcase"):
+                  total += 1
+                  if case.find("skipped") is not None:
+                      skipped += 1
+                  issue = case.find("failure")
+                  if issue is None:
+                      issue = case.find("error")
+                  if issue is not None:
+                      failed += 1
+                      name = case.attrib.get("classname", "") + "." + case.attrib.get("name", "")
+                      print(f"ANDROID_FAILURE {name}: {(issue.attrib.get('message') or '')[:300]}")
+          print(f"PFLITE_ANDROID_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
+          if total == 0 or failed or skipped:
+              raise SystemExit(1)
+          PY
+
+      - name: Record exact-source verification summary
+        if: always()
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          {
+            echo "## PFLITE verification"
+            echo
+            echo "- Source repository: `zigzag4you/personal-finance-android`"
+            echo "- Source branch: `product/pflite-native-android`"
+            echo "- Source SHA: `$SOURCE_SHA`"
+            echo "- CI repository: `zigzag4you/personal-finance-android-ci`"
+            echo "- Runner: `ubuntu-24.04` (standard GitHub-hosted runner)"
+            echo "- APK assembly is executed, but no APK or source-bearing artifact is uploaded from this public repository."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove private checkout and source-bearing build state
+        if: always()
+        shell: bash
+        run: |
+          set +x
+          rm -rf "$GITHUB_WORKSPACE/private-source"
+          rm -rf "$HOME/.gradle/caches" "$HOME/.gradle/daemon" "$HOME/.gradle/native" "$HOME/.gradle/notifications" "$HOME/.gradle/wrapper"
