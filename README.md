@@ -79,3 +79,17 @@ PFLITE is a separate product branch in the private source repository; it is not 
 - Report gate implementation: `scripts/summarize_android_test_reports.py`; regression fixtures: `tests/test_android_report_gate.py`. Seven cases cover valid, missing, malformed, zero-test, all-skipped, failed-test, and failed-action-with-green-report conditions. The same script/fixture logic passed 7/7 in an isolated Python 3.13 harness; the updated GitHub workflow has not yet run.
 - No PFLITE APK or source-bearing artifact is uploaded. APK assembly is ephemeral only; private delivery remains unresolved. Room schema exports v4–v6 and migration instrumentation remain unverified.
 - The source-pin trigger was not changed by the workflow/report-gate commits, so no run was dispatched. Do not mix PFLITE status with the FINCORE Room recovery/migration workflows described above.
+
+
+### PFLITE Run #15 result and next verification design — 2026-12-11
+
+Run #15 (`48803233150`, job `150046573896`) tested private source SHA `e637722bf37099568d6ff5abe15b46fc39030e58`.
+
+- Kotlin/Compose compilation, JVM tests (**714 passed, 0 failed, 0 skipped**), lint, debug APK assembly and Android test APK assembly passed.
+- The Google ATD emulator booted and AndroidJUnitRunner started. Instrumentation timed out at the 55-minute step limit before the suite completed; no JUnit XML was produced, so the fail-closed report gate rejected the run. No artifact was uploaded.
+- The Room duplicate-column failure was traced to the test manually applying migrations without advancing SQLite `user_version` and Room identity metadata, then reopening through Room and replaying the chain. The migration test now uses `MigrationTestHelper.runMigrationsAndValidate`; fix commit `026fedb87555ce773035b4cba3e4763539f39a61` (not yet executed).
+- The Android SQLCipher snapshot/restore test no longer performs the full PBKDF2 workload under TCG. It now has a lightweight Android provider smoke test; full 600000-iteration crypto round trips remain in JVM tests, which assert the production work factor. Test commits: `5bc1cf7dc9db90519ed6a03ba58a12296ef2799f` and `aa3dd0316c0ac356171a3e3493a44bda2dabd917` (not yet executed). Production crypto code is unchanged.
+- Logcat yielded 23 matched test durations with a 1.71-minute mean and 3.65-minute 90th percentile. With 61 instrumentation methods, the old 55-minute step limit was insufficient even after removing the PBKDF2 test from instrumentation.
+- Workflow timeout configuration is now 135 minutes for the emulator/instrumentation step and 165 minutes for the job. This is a configuration-only commit; the source-pin trigger was not changed and no run was dispatched.
+- Current PFLITE source HEAD: `0065f501b0890e54675d4eda3e213412ee0ecd4b`. The test-only fixes have not been run. Next verification requires explicit authorization and must report complete nonempty JUnit XML with zero failures/skips.
+- Room schema v4-v6 recovery remains a separate manual workflow requiring separate authorization. No APK is retained or uploaded; private delivery remains unresolved.
