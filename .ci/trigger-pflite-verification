@@ -1,4 +1,4 @@
-Run PFLITE verification against private source d09f99481c0ae7e5f8fa26412a85a6e98d49cb84.
+Run PFLITE verification against private source 68b7706d207d304e0cbc8bcf5625ac2b2bf81adc.
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
 Source branch: product/pflite-native-android.
@@ -15,3 +15,4 @@ Source correction: AGP 9.5.1 stable; Gradle 9.8.2; compileSdk 37; Build Tools 36
 Source correction: English setup hint no longer contains an unescaped apostrophe; Arabic copy unchanged.
 Source correction: three Kotlin/Compose compile defects fixed; PFLITE incident records Q-0005 to Q-0007 and runbook updated. Re-run full verification.
 Retry note: retain AGP 9.5.1 (run #9 resolved it successfully); run #10 resolution failure lacked transport detail. Gradle --info enabled for diagnosis.
+Source correction: pluginManagement now prioritizes google() before mavenCentral() after Gradle --info confirmed HTTP 429 from Maven Central on the prior attempt.
