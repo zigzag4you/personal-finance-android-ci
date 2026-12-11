@@ -57,3 +57,17 @@ The full-verification workflow now fails closed on missing/invalid Android JUnit
 ## Emulator failure diagnostics
 
 The latest workflow revision `1875484fae8d49a0b424aed5fcaf9ff3995cb731` also captures bounded crash/system logcat entries, emulator memory information, and `/data` disk capacity after the instrumentation command but before the emulator is shut down. This is diagnostic-only and does not publish source or raw test-report artifacts. The currently triggered retry remains pinned to workflow `533801ac2cbcb9c21934b818d9c3e916dafa6008`; this newer diagnostic revision is for a subsequent attempt if needed.
+
+
+## PFLITE native Android verification
+
+PFLITE is a separate product branch in the private source repository; it is not FINCORE. Its workflow is `.github/workflows/pflite-verification.yml` and is triggered only by the explicit source-pin file `.ci/trigger-pflite-verification` (or manual dispatch). It uses the standard `ubuntu-24.04` GitHub-hosted runner, checks out the exact private PFLITE source commit with a read-only token, and removes the private checkout/build state before job completion.
+
+- Private source: `zigzag4you/personal-finance-android`, branch `product/pflite-native-android`.
+- Public CI controller: this repository.
+- Run #14: `48781627805`, exact source SHA `2559b603a9830e32de36e7cad87a88b6c0f087d1`.
+- JVM tests, lint, Kotlin/Compose compilation and debug APK assembly passed. TCG emulator boot and ADB registration passed, but `:app:connectedDebugAndroidTest` timed out after 35 minutes without a JUnit result. This is not evidence of a specific application test failure.
+- Latest workflow commit: `79ee23643b8edc04043f05234175ed2ef4be6f73`. It adds bounded filtered logcat capture, always-run diagnostics, a 55-minute instrumentation timeout/90-minute job cap, and a fail-closed JUnit report gate.
+- Report gate implementation: `scripts/summarize_android_test_reports.py`; regression fixtures: `tests/test_android_report_gate.py`. Seven cases cover valid, missing, malformed, zero-test, all-skipped, failed-test, and failed-action-with-green-report conditions. The same script/fixture logic passed 7/7 in an isolated Python 3.13 harness; the updated GitHub workflow has not yet run.
+- No PFLITE APK or source-bearing artifact is uploaded. APK assembly is ephemeral only; private delivery remains unresolved. Room schema exports v4–v6 and migration instrumentation remain unverified.
+- The source-pin trigger was not changed by the workflow/report-gate commits, so no run was dispatched. Do not mix PFLITE status with the FINCORE Room recovery/migration workflows described above.
