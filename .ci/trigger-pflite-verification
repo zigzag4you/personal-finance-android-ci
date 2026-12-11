@@ -6,3 +6,4 @@ Product identity: PFLITE (applicationId com.zigzag4you.pflite).
 Scope: Quality Guardian, JVM tests, Android lint, debug APK assembly, Android instrumentation including Room migration validation.
 Privacy: private source checkout is ephemeral; no source, APK, test reports or other build artifacts are uploaded from the public CI repository.
 Cost: Standard ubuntu-24.04 GitHub-hosted runner only; no larger runner, paid service, or spending-limit change.
+Workflow correction: SDK license acceptance now tolerates the expected yes-pipe SIGPIPE while preserving sdkmanager exit status; JVM/instrumentation summaries run only after their respective test tasks succeed.
