@@ -9,7 +9,7 @@ This repository is a **public CI control plane only**. It must never become a mi
 
 ## Room schema recovery workflow
 
-The manual-only workflow at `.github/workflows/room-schema-recovery.yml` generates the three historical Room schema snapshots from exact, allowlisted private source commits:
+The manual-only workflow at `.github/workflows/room-schema-recovery.yml` generates historical Room schema snapshots from exact, allowlisted private source commits. Versions v1-v3 have already been recovered and verified; the matrix now covers v1-v6:
 
 | Schema | Source commit | Generated identity hash | Entities |
 |---|---|---|---:|
@@ -20,6 +20,14 @@ The manual-only workflow at `.github/workflows/room-schema-recovery.yml` generat
 Generation succeeded across runs `45813789254` and `45814635637`. v2 required a temporary compile-only `LegacyImportDao` shim because the historical v2 commit references the DAO but omits its source file. The shim exists only in the ephemeral CI checkout, is never committed, and does not alter the Room database entity declaration or schema. All three artifacts were downloaded, parsed, SHA-256 checked against GitHub metadata and committed to the private app branch under `app/schemas/.../FinanceDatabase/`.
 
 The workflow checks out only the fixed historical revisions, runs the configured Room KSP task, validates version, generated identity hash and exact entity set, removes the private checkout and Gradle state, then publishes only one allowlisted schema JSON per short-lived artifact (one-day retention).
+
+**Schema v4-v6 recovery was added on 2026-12-11 but has not been dispatched.** The historical source revisions are pinned to the commits that declare Room database versions 4, 5 and 6 respectively:
+- v4: `89a0cb9852696777a13d724112eb827cb2662bcd`
+- v5: `42afa59bf1d296c542bf2f7b720d2fcf45320861`
+- v6: `d691f9dd94739bd0e6657ff3ee561ba547265a5c`
+
+Each revision declares the same 12 Room entities; the workflow validates the exact expected table set, generated version and identity hash. These are source-verified pins, not evidence that the schemas have already been generated. Dispatch remains manual-only and requires explicit authorization.
+
 
 ## Room migration validation workflow
 
