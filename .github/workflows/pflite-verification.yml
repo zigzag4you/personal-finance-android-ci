@@ -19,7 +19,7 @@ jobs:
   verify:
     name: PFLITE build, JVM tests, lint and Room instrumentation
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 90
     permissions:
       contents: read
     steps:
@@ -170,7 +170,7 @@ jobs:
 
       - name: Run PFLITE Android instrumentation on Google ATD
         id: android
-        timeout-minutes: 35
+        timeout-minutes: 55
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           # Current Android Emulator requires explicit opt-in to TCG when KVM is unavailable on Linux hosted runners.
@@ -186,21 +186,61 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
-          script: bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace
+          script: |
+            set +e
+            adb logcat -c
+            adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-instrumentation-logcat.txt" 2>&1 &
+            logcat_pid=$!
+            bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain
+            gradle_status=$?
+            kill "$logcat_pid" 2>/dev/null
+            wait "$logcat_pid" 2>/dev/null
+            exit "$gradle_status"
 
-      - name: Summarize Android instrumentation results
-        if: always() && steps.android.outcome == 'success'
+      - name: Capture Android instrumentation diagnostics
+        if: always()
         working-directory: private-source
         shell: bash
+        run: |
+          set +e
+          echo "PFLITE instrumentation step outcome: ${{ steps.android.outcome }}"
+          echo "Android devices:"
+          adb devices -l
+          echo "Filtered instrumentation/device logcat (bounded):"
+          if [ -f "$RUNNER_TEMP/pflite-instrumentation-logcat.txt" ]; then
+            tail -n 300 "$RUNNER_TEMP/pflite-instrumentation-logcat.txt"
+          fi
+          echo "Room schema export filenames:"
+          schema_dir="app/schemas/com.zigzag4you.personalfinance.persistence.room.FinanceDatabase"
+          if [ -d "$schema_dir" ]; then
+            find "$schema_dir" -maxdepth 1 -type f -name '*.json' -printf '%f %s bytes\\n' | sort -V
+          else
+            echo "No Room schema export directory found."
+          fi
+          echo "Android test report files:"
+          for dir in app/build/outputs/androidTest-results app/build/reports/androidTests app/build/outputs/connected_android_test_additional_output; do
+            if [ -d "$dir" ]; then
+              find "$dir" -type f \\( -name '*.xml' -o -name '*.html' -o -name '*.txt' \\) -printf '%p %s bytes\\n' | head -n 100
+            fi
+          done
+
+      - name: Summarize Android instrumentation results
+        if: always()
+        working-directory: private-source
+        shell: bash
+        env:
+          ANDROID_STEP_OUTCOME: ${{ steps.android.outcome }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
+          import os
           import xml.etree.ElementTree as ET
 
           reports = sorted(Path("app/build/outputs/androidTest-results").rglob("*.xml"))
           if not reports:
               print("::error::No PFLITE Android instrumentation JUnit reports were produced.")
+              print(f"ANDROID_STEP_OUTCOME={os.environ.get('ANDROID_STEP_OUTCOME', 'unknown')}")
               raise SystemExit(1)
           total = failed = skipped = 0
           for report in reports:
@@ -220,8 +260,9 @@ jobs:
                       failed += 1
                       name = case.attrib.get("classname", "") + "." + case.attrib.get("name", "")
                       print(f"ANDROID_FAILURE {name}: {(issue.attrib.get('message') or '')[:300]}")
-          print(f"PFLITE_ANDROID_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          if total == 0 or failed or skipped:
+          passed = total - failed - skipped
+          print(f"PFLITE_ANDROID_SUMMARY total={total} failed={failed} skipped={skipped} passed={passed}")
+          if os.environ.get("ANDROID_STEP_OUTCOME") != "success" or total == 0 or failed or skipped:
               raise SystemExit(1)
           PY
 
