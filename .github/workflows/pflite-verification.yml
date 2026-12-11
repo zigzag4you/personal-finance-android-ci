@@ -319,8 +319,9 @@ jobs:
           else
             git checkout --orphan "$delivery_branch"
             git rm -rf --cached . >/dev/null 2>&1 || true
-            git clean -fdx
           fi
+          # The APK and manifest are safely staged outside the checkout; remove all source/build residue.
+          git clean -fdx
 
           mkdir -p releases/internal
           cp "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk" releases/internal/
