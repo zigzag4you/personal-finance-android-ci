@@ -26,6 +26,12 @@ jobs:
             source_sha: 1f814fda9f36fa1a3b2f60be25d5d8c33fa30db4
           - version: 3
             source_sha: 016232db8bb587efd204a35ebb611c62e9eb65d9
+          - version: 4
+            source_sha: 89a0cb9852696777a13d724112eb827cb2662bcd
+          - version: 5
+            source_sha: 42afa59bf1d296c542bf2f7b720d2fcf45320861
+          - version: 6
+            source_sha: d691f9dd94739bd0e6657ff3ee561ba547265a5c
 
     steps:
       - name: Verify private source credential is configured
@@ -145,6 +151,9 @@ jobs:
               1: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events"},
               2: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives"},
               3: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages"},
+              4: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records"},
+              5: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records"},
+              6: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records"},
           }[expected]
           actual_tables = {entity.get("tableName") for entity in database.get("entities", [])}
           if actual_tables != expected_tables:
