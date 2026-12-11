@@ -10,3 +10,4 @@ Workflow correction: SDK license acceptance now tolerates the expected yes-pipe 
 Workflow correction: install Android SDK command-line tools through pinned android-actions/setup-android; install API 37 and build-tools 37.0.0 with sdkmanager.
 Workflow correction: repaired multiline YAML insertion; JVM and instrumentation summaries are gated on their corresponding tasks; removed shell command-substitution hazards from summary text.
 Workflow correction: Android 17 API 37 is distributed under SDK package platforms;android-37.0; install that package and provide android-37 compatibility alias for AGP's compileSdk lookup.
+Workflow correction: PFLITE no longer executes the inherited FINCORE Quality Guardian inventory suite; its FINCORE-specific historical counts are not PFLITE test inventory. PFLITE uses its own Gradle JVM and Android instrumentation suites.
