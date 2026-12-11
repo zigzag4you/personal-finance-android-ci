@@ -237,7 +237,7 @@ jobs:
           ANDROID_STEP_OUTCOME: ${{ steps.android.outcome }}
         run: |
           set -euo pipefail
-          python3 ci-control/scripts/summarize_android_test_reports.py app/build/outputs/androidTest-results "$ANDROID_STEP_OUTCOME"
+          python3 "$GITHUB_WORKSPACE/ci-control/scripts/summarize_android_test_reports.py" app/build/outputs/androidTest-results "$ANDROID_STEP_OUTCOME"
 
       - name: Record exact-source verification summary
         if: always()
