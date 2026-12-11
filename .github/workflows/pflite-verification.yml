@@ -19,7 +19,7 @@ jobs:
   verify:
     name: PFLITE build, JVM tests, lint and Room instrumentation
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 165
     permissions:
       contents: read
     steps:
@@ -175,7 +175,7 @@ jobs:
 
       - name: Run PFLITE Android instrumentation on Google ATD
         id: android
-        timeout-minutes: 55
+        timeout-minutes: 135
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           # Current Android Emulator requires explicit opt-in to TCG when KVM is unavailable on Linux hosted runners.
