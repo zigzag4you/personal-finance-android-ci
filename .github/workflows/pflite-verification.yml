@@ -172,6 +172,9 @@ jobs:
         id: android
         timeout-minutes: 35
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        env:
+          # Current Android Emulator requires explicit opt-in to TCG when KVM is unavailable on Linux hosted runners.
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_atd
