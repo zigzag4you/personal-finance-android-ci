@@ -1,4 +1,4 @@
-Run PFLITE verification against private source 7146626e49587dc653e3ce0abf82bfda2df0d5e4.
+Run PFLITE verification against private source 2559b603a9830e32de36e7cad87a88b6c0f087d1.
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
 Source branch: product/pflite-native-android.
@@ -17,3 +17,5 @@ Source correction: three Kotlin/Compose compile defects fixed; PFLITE incident r
 Retry note: retain AGP 9.5.1 (run #9 resolved it successfully); run #10 resolution failure lacked transport detail. Gradle --info enabled for diagnosis.
 Source correction: pluginManagement now prioritizes google() before mavenCentral() after Gradle --info confirmed HTTP 429 from Maven Central on the prior attempt.
 Source correction: unknown prior settlement now stays OPEN rather than inferred PARTIALLY_SETTLED; backup round-trip test now validates canonical ordering and byte-stable re-encoding. Incidents Q-0008/Q-0009 recorded.
+
+Workflow correction: Android Emulator TCG software emulation explicitly enabled for Linux runners without KVM via ANDROID_I_WANT_MY_TCG=yes; re-run Android instrumentation and Room migration validation.
