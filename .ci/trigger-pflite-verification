@@ -1,4 +1,4 @@
-Run PFLITE verification against private source 33261ed014624138e8676f7d010680bc7d6033a5.
+Run PFLITE verification against private source d09f99481c0ae7e5f8fa26412a85a6e98d49cb84.
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
 Source branch: product/pflite-native-android.
@@ -14,3 +14,4 @@ Workflow correction: PFLITE no longer executes the inherited FINCORE Quality Gua
 Source correction: AGP 9.5.1 stable; Gradle 9.8.2; compileSdk 37; Build Tools 36.0.0; JDK 17.
 Source correction: English setup hint no longer contains an unescaped apostrophe; Arabic copy unchanged.
 Source correction: three Kotlin/Compose compile defects fixed; PFLITE incident records Q-0005 to Q-0007 and runbook updated. Re-run full verification.
+Retry note: retain AGP 9.5.1 (run #9 resolved it successfully); run #10 resolution failure lacked transport detail. Gradle --info enabled for diagnosis.
