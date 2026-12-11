@@ -243,11 +243,11 @@ jobs:
           {
             echo "## PFLITE verification"
             echo
-            echo "- Source repository: `zigzag4you/personal-finance-android`"
-            echo "- Source branch: `product/pflite-native-android`"
-            echo "- Source SHA: `$SOURCE_SHA`"
-            echo "- CI repository: `zigzag4you/personal-finance-android-ci`"
-            echo "- Runner: `ubuntu-24.04` (standard GitHub-hosted runner)"
+            echo "- Source repository: zigzag4you/personal-finance-android"
+            echo "- Source branch: product/pflite-native-android"
+            echo "- Source SHA: $SOURCE_SHA"
+            echo "- CI repository: zigzag4you/personal-finance-android-ci"
+            echo "- Runner: ubuntu-24.04 (standard GitHub-hosted runner)"
             echo "- APK assembly is executed, but no APK or source-bearing artifact is uploaded from this public repository."
           } >> "$GITHUB_STEP_SUMMARY"
 
