@@ -1,0 +1,8 @@
+Run PFLITE verification against private source af82396099c36893a724b81a20b7f8e6b517e44a.
+CI workflow: pflite-verification.yml.
+Source repository: zigzag4you/personal-finance-android.
+Source branch: product/pflite-native-android.
+Product identity: PFLITE (applicationId com.zigzag4you.pflite).
+Scope: Quality Guardian, JVM tests, Android lint, debug APK assembly, Android instrumentation including Room migration validation.
+Privacy: private source checkout is ephemeral; no source, APK, test reports or other build artifacts are uploaded from the public CI repository.
+Cost: Standard ubuntu-24.04 GitHub-hosted runner only; no larger runner, paid service, or spending-limit change.
