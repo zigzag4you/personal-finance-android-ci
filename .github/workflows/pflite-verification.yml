@@ -305,7 +305,7 @@ jobs:
           path = os.path.join(os.environ["RUNNER_TEMP"], "pflite-private-delivery", "PFLITE-debug-" + os.environ["SOURCE_SHA"] + ".json")
           with open(path, "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2)
-              f.write("\\n")
+              
           PY
 
           delivery_branch="delivery/pflite-internal-apk"
