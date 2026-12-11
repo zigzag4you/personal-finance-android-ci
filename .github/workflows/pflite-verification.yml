@@ -113,7 +113,20 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK command-line tools\n        uses: android-actions/setup-android@035682743ab223ec9c6169af09811dff8247e520 # pinned commit\n        with:\n          cmdline-tools-version: 15859902\n          accept-android-sdk-licenses: true\n          log-accepted-android-sdk-licenses: false\n          packages: platform-tools\n\n      - name: Install Android SDK 37 and build tools\n        shell: bash\n        run: |\n          set -euo pipefail\n          sdkmanager "platforms;android-37" "build-tools;37.0.0"\n      - name: Run PFLITE repository quality tests
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@035682743ab223ec9c6169af09811dff8247e520 # pinned commit
+        with:
+          cmdline-tools-version: 15859902
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: platform-tools
+
+      - name: Install Android SDK 37 and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+      - name: Run PFLITE repository quality tests
         working-directory: private-source
         shell: bash
         run: |
@@ -124,6 +137,7 @@ jobs:
           fi
 
       - name: Run PFLITE JVM tests, lint and debug APK assembly
+        id: jvm
         working-directory: private-source
         shell: bash
         run: |
@@ -131,7 +145,7 @@ jobs:
           bash ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --no-build-cache --stacktrace
 
       - name: Summarize JVM test results
-        if: always()
+        if: always() && steps.jvm.outcome == 'success'
         working-directory: private-source
         shell: bash
         run: |
@@ -163,6 +177,7 @@ jobs:
           PY
 
       - name: Run PFLITE Android instrumentation on Google ATD
+        id: android
         timeout-minutes: 35
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
@@ -179,7 +194,7 @@ jobs:
           script: bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace
 
       - name: Summarize Android instrumentation results
-        if: always()
+        if: always() && steps.android.outcome == 'success'
         working-directory: private-source
         shell: bash
         run: |
