@@ -19,3 +19,7 @@ Source correction: pluginManagement now prioritizes google() before mavenCentral
 Source correction: unknown prior settlement now stays OPEN rather than inferred PARTIALLY_SETTLED; backup round-trip test now validates canonical ordering and byte-stable re-encoding. Incidents Q-0008/Q-0009 recorded.
 
 Workflow correction: Android Emulator TCG software emulation explicitly enabled for Linux runners without KVM via ANDROID_I_WANT_MY_TCG=yes; re-run Android instrumentation and Room migration validation.
+Private APK delivery: approved by repository owner; workflow revision 87ac05b4b9e456710ada8b7792544c69c7b75196.
+Private destination: zigzag4you/personal-finance-android, orphan branch delivery/pflite-internal-apk, folder releases/internal/.
+Credential presence check: PFLITE_PRIVATE_REPO_WRITE_TOKEN (presence only; never print or expose value).
+Delivery runs only after every verification gate succeeds; no public artifact upload.
