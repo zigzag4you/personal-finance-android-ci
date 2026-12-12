@@ -27,14 +27,20 @@ class PrivateApkDeliveryPolicyTests(unittest.TestCase):
         self.assertIn("94371840", self.workflow)
 
 
-    def test_linux_emulator_requires_kvm_access(self):
-        self.assertIn("Enable KVM access for Android emulator", self.workflow)
-        self.assertIn("test -r /dev/kvm", self.workflow)
-        self.assertIn("test -w /dev/kvm", self.workflow)
-        self.assertIn("disable-linux-hw-accel: false", self.workflow)
+    def test_macos_emulator_uses_hypervisor_framework(self):
+        self.assertIn("runs-on: macos-15-intel", self.workflow)
+        self.assertIn("Verify macOS hardware virtualization support", self.workflow)
+        self.assertIn("kern.hv_support", self.workflow)
+        self.assertIn("arch: x86_64", self.workflow)
+        self.assertNotIn("/dev/kvm", self.workflow)
+        self.assertNotIn("disable-linux-hw-accel", self.workflow)
 
-    def test_unsupported_tcg_fallback_is_not_enabled(self):
-        self.assertNotIn("ANDROID_I_WANT_MY_TCG", self.workflow)
+    def test_delivery_commands_are_portable_to_macos(self):
+        self.assertIn("stat -f '%z'", self.workflow)
+        self.assertIn("shasum -a 256", self.workflow)
+        self.assertNotIn("stat -c", self.workflow)
+        self.assertNotIn("sha256sum", self.workflow)
+        self.assertNotIn("base64 -w0", self.workflow)
 
     def test_public_ci_never_uploads_apk_artifacts(self):
         self.assertNotIn("actions/upload-artifact", self.workflow)
