@@ -24,3 +24,4 @@ Private destination: zigzag4you/personal-finance-android, orphan branch delivery
 Credential presence check: PFLITE_PRIVATE_REPO_WRITE_TOKEN (presence only; never print or expose value).
 Delivery runs only after every verification gate succeeds; no public artifact upload.
 KVM remediation: enable KVM group permissions using the android-emulator-runner documented udev rule; verify /dev/kvm is readable and writable; hardware acceleration is mandatory for instrumentation.
+Retry note: Run #19 stopped before JVM execution because Maven Central returned HTTP 429 while resolving the Kotlin Compose plugin marker. Retry the same pinned source after transient repository throttling; no private source change.
