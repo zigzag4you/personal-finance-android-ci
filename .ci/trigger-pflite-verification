@@ -3,25 +3,12 @@ CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
 Source branch: product/pflite-native-android.
 Product identity: PFLITE (applicationId com.zigzag4you.pflite).
-Scope: Quality Guardian, JVM tests, Android lint, debug APK assembly, Android instrumentation including Room migration validation.
-Privacy: private source checkout is ephemeral; no source, APK, test reports or other build artifacts are uploaded from the public CI repository.
-Cost: Standard ubuntu-24.04 GitHub-hosted runner only; no larger runner, paid service, or spending-limit change.
-Workflow correction: SDK license acceptance now tolerates the expected yes-pipe SIGPIPE while preserving sdkmanager exit status; JVM/instrumentation summaries run only after their respective test tasks succeed.
-Workflow correction: install Android SDK command-line tools through pinned android-actions/setup-android; install API 37 and build-tools 37.0.0 with sdkmanager.
-Workflow correction: repaired multiline YAML insertion; JVM and instrumentation summaries are gated on their corresponding tasks; removed shell command-substitution hazards from summary text.
-Workflow correction: Android 17 API 37 is distributed under SDK package platforms;android-37.0; install that package and provide android-37 compatibility alias for AGP's compileSdk lookup.
-Workflow correction: PFLITE no longer executes the inherited FINCORE Quality Guardian inventory suite; its FINCORE-specific historical counts are not PFLITE test inventory. PFLITE uses its own Gradle JVM and Android instrumentation suites.
-Source correction: AGP 9.5.1 stable; Gradle 9.8.2; compileSdk 37; Build Tools 36.0.0; JDK 17.
-Source correction: English setup hint no longer contains an unescaped apostrophe; Arabic copy unchanged.
-Source correction: three Kotlin/Compose compile defects fixed; PFLITE incident records Q-0005 to Q-0007 and runbook updated. Re-run full verification.
-Retry note: retain AGP 9.5.1 (run #9 resolved it successfully); run #10 resolution failure lacked transport detail. Gradle --info enabled for diagnosis.
-Source correction: pluginManagement now prioritizes google() before mavenCentral() after Gradle --info confirmed HTTP 429 from Maven Central on the prior attempt.
-Source correction: unknown prior settlement now stays OPEN rather than inferred PARTIALLY_SETTLED; backup round-trip test now validates canonical ordering and byte-stable re-encoding. Incidents Q-0008/Q-0009 recorded.
-
-Workflow correction: require /dev/kvm, install the recommended udev permissions before Android Emulator startup, and set disable-linux-hw-accel=false. Do not silently fall back to TCG; fail early if KVM is unavailable.
-Private APK delivery: approved by repository owner; workflow revision 87ac05b4b9e456710ada8b7792544c69c7b75196.
-Private destination: zigzag4you/personal-finance-android, orphan branch delivery/pflite-internal-apk, folder releases/internal/.
-Credential presence check: PFLITE_PRIVATE_REPO_WRITE_TOKEN (presence only; never print or expose value).
-Delivery runs only after every verification gate succeeds; no public artifact upload.
-KVM remediation: enable KVM group permissions using the android-emulator-runner documented udev rule; verify /dev/kvm is readable and writable; hardware acceleration is mandatory for instrumentation.
-Retry note: Run #19 stopped before JVM execution because Maven Central returned HTTP 429 while resolving the Kotlin Compose plugin marker. Retry the same pinned source after transient repository throttling; no private source change.
+Scope: PFLITE JVM tests, Android lint, debug APK and test APK assembly, Android instrumentation including Room migration validation, and fail-closed JUnit report gates.
+Privacy: exact private source SHA is checked out ephemerally with read-only credentials; no source, APK, test reports, or build artifacts are uploaded to the public CI repository.
+Cost: macos-15-intel standard GitHub-hosted runner on this public CI repository; no paid runner, external service, or spending-limit change.
+Emulator: macOS Hypervisor.framework with x86_64 Google ATD; fail early if kern.hv_support is unavailable. No Linux KVM/TCG fallback.
+Delivery: owner-approved only to zigzag4you/personal-finance-android, orphan branch delivery/pflite-internal-apk, releases/internal/.
+Delivery credential: PFLITE_PRIVATE_REPO_WRITE_TOKEN is checked for presence only; never print or inspect its value. Delivery runs only after every verification gate succeeds.
+Public boundary: no APK, source, JUnit report, or build artifact is uploaded to this public repository; no GitHub Release is created.
+Workflow remediation: replace unavailable Linux /dev/kvm path with macOS Hypervisor.framework; make APK size/hash/auth-header and diagnostics commands portable to macOS.
+Previous evidence: Run #20 on the exact same source passed all 714 JVM tests, lint, and debug APK assembly; instrumentation did not start because the Ubuntu hosted runner did not expose /dev/kvm. No APK was delivered.
