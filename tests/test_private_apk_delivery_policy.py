@@ -22,7 +22,7 @@ class PrivateApkDeliveryPolicyTests(unittest.TestCase):
         self.assertIn("releases/internal", self.workflow)
 
     def test_integrity_and_size_limits_are_recorded(self):
-        self.assertIn("sha256sum", self.workflow)
+        self.assertIn("shasum -a 256", self.workflow)
         self.assertIn("apk_sha256", self.workflow)
         self.assertIn("94371840", self.workflow)
 
