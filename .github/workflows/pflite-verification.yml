@@ -18,7 +18,7 @@ concurrency:
 jobs:
   verify:
     name: PFLITE build, JVM tests, lint and Room instrumentation
-    runs-on: ubuntu-24.04
+    runs-on: macos-15-intel
     timeout-minutes: 165
     permissions:
       contents: read
@@ -173,19 +173,15 @@ jobs:
               raise SystemExit(1)
           PY
 
-      - name: Enable KVM access for Android emulator
+      - name: Verify macOS hardware virtualization support
         shell: bash
         run: |
           set -euo pipefail
-          if [ ! -c /dev/kvm ]; then
-            echo "::error::This standard runner does not expose /dev/kvm; refusing to fall back to unsupported slow TCG emulation."
+          if [ "$(sysctl -n kern.hv_support)" != "1" ]; then
+            echo "::error::The macOS runner does not expose Hypervisor.framework acceleration."
             exit 1
           fi
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-          test -r /dev/kvm
-          test -w /dev/kvm
+          echo "macOS Hypervisor.framework acceleration is available."
 
       - name: Run PFLITE Android instrumentation on Google ATD
         id: android
@@ -199,7 +195,6 @@ jobs:
           ram-size: 2048M
           heap-size: 512M
           emulator-boot-timeout: 1200
-          disable-linux-hw-accel: false
           disable-animations: true
           emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
@@ -230,14 +225,14 @@ jobs:
           echo "Room schema export filenames:"
           schema_dir="app/schemas/com.zigzag4you.personalfinance.persistence.room.FinanceDatabase"
           if [ -d "$schema_dir" ]; then
-            find "$schema_dir" -maxdepth 1 -type f -name '*.json' -printf '%f %s bytes\n' | sort -V
+            python3 -c 'from pathlib import Path; p=Path("app/schemas/com.zigzag4you.personalfinance.persistence.room.FinanceDatabase"); [print(f"{x.name} {x.stat().st_size} bytes") for x in sorted(p.glob("*.json"))]'
           else
             echo "No Room schema export directory found."
           fi
           echo "Android test report files:"
           for dir in app/build/outputs/androidTest-results app/build/reports/androidTests app/build/outputs/connected_android_test_additional_output; do
             if [ -d "$dir" ]; then
-              find "$dir" -type f \( -name '*.xml' -o -name '*.html' -o -name '*.txt' \) -printf '%p %s bytes\n' | head -n 100
+              python3 -c 'from pathlib import Path; p=Path("'"$dir"'"); fs=sorted(x for x in p.rglob("*") if x.is_file() and x.suffix in {".xml",".html",".txt"}); [print(f"{x} {x.stat().st_size} bytes") for x in fs[:100]]'
             fi
           done
 
@@ -282,7 +277,7 @@ jobs:
           set +x
           apk="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$apk"
-          size="$(stat -c '%s' "$apk")"
+          size="$(stat -f '%z' "$apk")"
           if [ "$size" -gt 94371840 ]; then
             echo "::error::APK exceeds the 90 MiB private Git repository delivery safety limit."
             exit 1
@@ -291,7 +286,7 @@ jobs:
           delivery_dir="$RUNNER_TEMP/pflite-private-delivery"
           mkdir -p "$delivery_dir"
           cp "$apk" "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk"
-          apk_sha256="$(sha256sum "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk" | awk '{print $1}')"
+          apk_sha256="$(shasum -a 256 "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk" | awk '{print $1}')"
           export APK_SHA256="$apk_sha256"
           export APK_FILENAME="PFLITE-debug-$SOURCE_SHA.apk"
           export RUN_ID RUN_URL SOURCE_SHA
@@ -321,7 +316,7 @@ jobs:
           PY
 
           delivery_branch="delivery/pflite-internal-apk"
-          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PRIVATE_DELIVERY_TOKEN" | base64 -w0)"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PRIVATE_DELIVERY_TOKEN" | base64 | tr -d '\n')"
           git config user.name "PFLITE CI Delivery"
           git config user.email "pflite-ci-delivery@users.noreply.github.com"
           remote_ref="$(git -c http.extraheader="$auth_header" ls-remote origin "refs/heads/$delivery_branch")"
@@ -361,7 +356,7 @@ jobs:
             echo "- Source branch: product/pflite-native-android"
             echo "- Source SHA: $SOURCE_SHA"
             echo "- CI repository: zigzag4you/personal-finance-android-ci"
-            echo "- Runner: ubuntu-24.04 (standard GitHub-hosted runner)"
+            echo "- Runner: macos-15-intel (standard GitHub-hosted runner; public-repository free tier)"
             echo "- No APK or source-bearing artifact is uploaded to this public CI repository."
             echo "- Private APK delivery credential configured: ${DELIVERY_TOKEN_AVAILABLE:-false}"
             echo "- Private APK delivery step outcome: ${DELIVERY_STEP_OUTCOME:-not-run}"
