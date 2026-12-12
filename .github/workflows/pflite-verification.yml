@@ -173,13 +173,25 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Enable KVM access for Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -c /dev/kvm ]; then
+            echo "::error::This standard runner does not expose /dev/kvm; refusing to fall back to unsupported slow TCG emulation."
+            exit 1
+          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm
+          test -w /dev/kvm
+          emulator -accel-check
+
       - name: Run PFLITE Android instrumentation on Google ATD
         id: android
         timeout-minutes: 135
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
-        env:
-          # Current Android Emulator requires explicit opt-in to TCG when KVM is unavailable on Linux hosted runners.
-          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_atd
@@ -188,6 +200,7 @@ jobs:
           ram-size: 2048M
           heap-size: 512M
           emulator-boot-timeout: 1200
+          disable-linux-hw-accel: false
           disable-animations: true
           emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
