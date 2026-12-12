@@ -26,6 +26,16 @@ class PrivateApkDeliveryPolicyTests(unittest.TestCase):
         self.assertIn("apk_sha256", self.workflow)
         self.assertIn("94371840", self.workflow)
 
+
+    def test_linux_emulator_requires_kvm_access(self):
+        self.assertIn("Enable KVM access for Android emulator", self.workflow)
+        self.assertIn("test -r /dev/kvm", self.workflow)
+        self.assertIn("test -w /dev/kvm", self.workflow)
+        self.assertIn("disable-linux-hw-accel: false", self.workflow)
+
+    def test_unsupported_tcg_fallback_is_not_enabled(self):
+        self.assertNotIn("ANDROID_I_WANT_MY_TCG", self.workflow)
+
     def test_public_ci_never_uploads_apk_artifacts(self):
         self.assertNotIn("actions/upload-artifact", self.workflow)
         self.assertIn("permissions:\n  contents: read", self.workflow)
