@@ -186,7 +186,6 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           test -r /dev/kvm
           test -w /dev/kvm
-          emulator -accel-check
 
       - name: Run PFLITE Android instrumentation on Google ATD
         id: android
