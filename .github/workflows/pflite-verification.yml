@@ -63,6 +63,20 @@ jobs:
             exit 1
           fi
           source_sha="${source_line#"$prefix"}"
+          branch_line="$(sed -n '2p' "$trigger")"
+          branch_prefix="Source branch: "
+          if [[ "$branch_line" != "$branch_prefix"* ]]; then
+            echo "::error::PFLITE trigger must identify the source branch on its second line."
+            exit 1
+          fi
+          source_branch="${branch_line#"$branch_prefix"}"
+          case "$source_branch" in
+            product/pflite-native-android|product/pflite-experience-redesign) ;;
+            *)
+              echo "::error::Source branch is not an approved PFLITE branch."
+              exit 1
+              ;;
+          esac
           if [ "${#source_sha}" -ne 41 ] || [ "${source_sha: -1}" != "." ]; then
             echo "::error::Source pin must contain a 40-character SHA and final period."
             exit 1
@@ -78,7 +92,9 @@ jobs:
             exit 1
           fi
           echo "Pinned PFLITE source SHA: $source_sha"
+          echo "Pinned PFLITE source branch: $source_branch"
           echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "branch=$source_branch" >> "$GITHUB_OUTPUT"
 
       - name: Checkout exact private PFLITE source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -97,6 +113,7 @@ jobs:
         shell: bash
         env:
           EXPECTED_SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          EXPECTED_SOURCE_BRANCH: ${{ steps.source.outputs.branch }}
         run: |
           set -euo pipefail
           actual_sha="$(git rev-parse HEAD)"
@@ -108,6 +125,7 @@ jobs:
           grep -q 'namespace = "com.zigzag4you.personalfinance"' app/build.gradle.kts
           # Shared repository docs/scripts may retain FINCORE history; do not treat them as PFLITE identity.
           echo "PFLITE_SOURCE_SHA=$actual_sha" >> "$GITHUB_ENV"
+          echo "PFLITE_SOURCE_BRANCH=$EXPECTED_SOURCE_BRANCH" >> "$GITHUB_ENV"
 
       - name: Set up JDK 17
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.2.2
@@ -262,6 +280,7 @@ jobs:
         env:
           PRIVATE_DELIVERY_TOKEN: ${{ secrets.PFLITE_PRIVATE_REPO_WRITE_TOKEN }}
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          SOURCE_BRANCH: ${{ steps.source.outputs.branch }}
           RUN_ID: ${{ github.run_id }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -290,7 +309,7 @@ jobs:
               "application_id": "com.zigzag4you.pflite",
               "build_variant": "debug",
               "source_repository": "zigzag4you/personal-finance-android",
-              "source_branch": "product/pflite-native-android",
+              "source_branch": os.environ["SOURCE_BRANCH"],
               "source_sha": os.environ["SOURCE_SHA"],
               "apk_filename": os.environ["APK_FILENAME"],
               "apk_sha256": os.environ["APK_SHA256"],
@@ -338,6 +357,7 @@ jobs:
         shell: bash
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
+          SOURCE_BRANCH: ${{ steps.source.outputs.branch }}
           DELIVERY_TOKEN_AVAILABLE: ${{ steps.delivery_token.outputs.enabled }}
           DELIVERY_STEP_OUTCOME: ${{ steps.private_delivery.outcome }}
         run: |
@@ -345,7 +365,7 @@ jobs:
             echo "## PFLITE verification"
             echo
             echo "- Source repository: zigzag4you/personal-finance-android"
-            echo "- Source branch: product/pflite-native-android"
+            echo "- Source branch: $SOURCE_BRANCH"
             echo "- Source SHA: $SOURCE_SHA"
             echo "- CI repository: zigzag4you/personal-finance-android-ci"
             echo "- Runner: macos-15-intel (standard GitHub-hosted runner; public-repository free tier)"
