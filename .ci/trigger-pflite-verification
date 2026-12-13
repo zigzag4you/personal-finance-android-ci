@@ -1,4 +1,4 @@
-Run PFLITE verification against private source b25ae6926ced192688c6f49887dff29f422626c7.
+Run PFLITE verification against private source a088a562991fdcf7796e8d8b266bcce867c54e83.
 Source branch: product/pflite-experience-redesign
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
@@ -12,7 +12,7 @@ Delivery: owner-approved only to zigzag4you/personal-finance-android, orphan bra
 Delivery credential: PFLITE_PRIVATE_REPO_WRITE_TOKEN is checked for presence only; never print or inspect its value. Delivery runs only after every verification gate succeeds.
 Public boundary: no APK, source, JUnit report, or build artifact is uploaded to this public repository; no GitHub Release is created.
 Workflow remediation: replace unavailable Linux /dev/kvm path with macOS Hypervisor.framework; make APK size/hash/auth-header and diagnostics commands portable to macOS.
-Previous evidence: Run #20 on the exact same source passed all 714 JVM tests, lint, and debug APK assembly; instrumentation did not start because the Ubuntu hosted runner did not expose /dev/kvm. No APK was delivered.
+Previous evidence: Run #39 (49151066193) tested the immediately preceding source checkpoint b25ae6926ced192688c6f49887dff29f422626c7; JVM tests, lint and APK assembly passed, while Android instrumentation was still running when this pin was created. This new run verifies the current redesign head including the people/payees directory batch. Previous evidence: Run #20 on the exact same source passed all 714 JVM tests, lint, and debug APK assembly; instrumentation did not start because the Ubuntu hosted runner did not expose /dev/kvm. No APK was delivered.
 Source correction: gradlew now uses the macOS-compatible base64 -D -i input form after the GNU-style --decode option fails on the macOS BSD base64 utility; failure cleans the temporary wrapper JAR and exits clearly.
 Run #21 evidence: policy tests, source SHA checkout and app identity passed; macOS Hypervisor preflight was not reached because wrapper bootstrap failed with BSD base64 argument syntax. Delivery-secret presence check returned true; secret value was not read or printed. No instrumentation and no APK delivery.
 Run #23 result: 714/714 JVM tests passed, lint and debug APK assembly passed; Android instrumentation JUnit XML reports 62/62 passed, 0 failed, 0 skipped. Gradle reported BUILD SUCCESSFUL, but the emulator-runner step failed after the script's separate shell commands lost logcat_pid and kill returned exit 1. Fixed in CI workflow by running the full logcat/Gradle lifecycle inside one bash -c invocation; source SHA unchanged. No APK delivered because the wrapper step failed closed. See CI commit 9beabf0ccce2bead6638b0cbe0e8068ee45e8480.
