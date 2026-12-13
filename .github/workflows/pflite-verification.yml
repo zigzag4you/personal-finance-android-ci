@@ -127,6 +127,13 @@ jobs:
           echo "PFLITE_SOURCE_SHA=$actual_sha" >> "$GITHUB_ENV"
           echo "PFLITE_SOURCE_BRANCH=$EXPECTED_SOURCE_BRANCH" >> "$GITHUB_ENV"
 
+      - name: Reject case-insensitive source path collisions
+        working-directory: private-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/ci-control/scripts/check_casefold_path_collisions.py" "$PFLITE_SOURCE_SHA"
+
       - name: Set up JDK 17
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v4.2.2
         with:
