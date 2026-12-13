@@ -199,15 +199,7 @@ jobs:
           emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
           script: |
-            set +e
-            adb logcat -c
-            adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-instrumentation-logcat.txt" 2>&1 &
-            logcat_pid=$!
-            bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain
-            gradle_status=$?
-            kill "$logcat_pid" 2>/dev/null
-            wait "$logcat_pid" 2>/dev/null
-            exit "$gradle_status"
+            bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-instrumentation-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
 
       - name: Capture Android instrumentation diagnostics
         if: always()
