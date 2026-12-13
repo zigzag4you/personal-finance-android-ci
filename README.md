@@ -127,4 +127,7 @@ The active PFLITE source branch is `product/pflite-experience-redesign` in the p
 - Added a regression policy test in `da2323f2fbcc971f61e04d496df1b82bea49a8c8` to require cleanup before branch switching and verify the APK is staged outside the checkout first.
 - Run #40 (`49153953859`) targets exact current source SHA `a088a562...`; it started before the workflow fix was merged into the public CI control branch, so its delivery step still uses the previous workflow revision. It remains useful for app/build/instrumentation verification but cannot prove the delivery fix.
 - A repeat of the same exact source pin was requested after the workflow fix. Do not report success until its run is identified and every gate, including private delivery read-back, passes.
+
+- Run #46 (`49155359287`) is queued against exact redesign source `537fbe676fa03be55a649fad4d527f481bbaa028`, after the People & Payees historical-name resolution fix and QP-0010 incident linkage. It uses the corrected delivery workflow and is the current exact-head gate.
+- Shared preventive pattern `QP-0010` records the reusable control: stage the verified APK/manifest outside the source checkout, then reset/clean the pinned source worktree before switching to the private delivery branch. Local supporting incident: `PFLITE-Q-0019`.
 - No APK or source-bearing artifact is uploaded to this public CI repository.
