@@ -114,3 +114,17 @@ The repository owner must create a fine-grained personal access token restricted
 The delivery token is exposed only to the post-verification delivery step, not to Gradle, application tests or emulator instrumentation. The delivery step writes to the private repository's dedicated branch; it does not change repository visibility, create a GitHub Release, or publish an APK in this public CI repository.
 
 The workflow implementation is in `.github/workflows/pflite-verification.yml`. Its delivery path has been configured but is not active until the owner adds the secret and a complete verification run succeeds.
+
+
+## PFLITE experience-redesign verification and delivery correction — 2026-12-13
+
+The active PFLITE source branch is `product/pflite-experience-redesign` in the private application repository. It is separate from `product/pflite-native-android`; do not merge or conflate the branches.
+
+- Current source pin: `a088a562991fdcf7796e8d8b266bcce867c54e83`.
+- Run #39 (`49151066193`) tested the older source checkpoint `b25ae6926ced192688c6f49887dff29f422626c7`: **743 JVM tests passed**, lint and debug APK assembly passed, and **64 Android instrumentation tests passed** (0 failed, 0 skipped; one complete JUnit report).
+- Run #39 failed only at private APK delivery. Test/report tooling had modified tracked `docs/quality/INCIDENTS.json` in the temporary source checkout; the delivery step attempted to switch to `delivery/pflite-internal-apk` before restoring the worktree, so Git refused the checkout. The separate delivery credential was present; this was not a credential or permission failure. No APK was committed.
+- Fixed in workflow commit `6ccd26d340379383d12dffe8ffe2c4599254fb91`: after copying the APK and manifest to the runner's temporary delivery directory, the workflow runs `git reset --hard "$SOURCE_SHA"` and `git clean -fdx` before fetching/switching to the private delivery branch.
+- Added a regression policy test in `da2323f2fbcc971f61e04d496df1b82bea49a8c8` to require cleanup before branch switching and verify the APK is staged outside the checkout first.
+- Run #40 (`49153953859`) targets exact current source SHA `a088a562...`; it started before the workflow fix was merged into the public CI control branch, so its delivery step still uses the previous workflow revision. It remains useful for app/build/instrumentation verification but cannot prove the delivery fix.
+- A repeat of the same exact source pin was requested after the workflow fix. Do not report success until its run is identified and every gate, including private delivery read-back, passes.
+- No APK or source-bearing artifact is uploaded to this public CI repository.
