@@ -330,6 +330,10 @@ jobs:
           auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PRIVATE_DELIVERY_TOKEN" | base64 | tr -d '\n')"
           git config user.name "PFLITE CI Delivery"
           git config user.email "pflite-ci-delivery@users.noreply.github.com"
+          # Test/report tooling may modify tracked quality files. The APK and manifest are
+          # already copied to RUNNER_TEMP, so restore the exact source tree before branch checkout.
+          git reset --hard "$SOURCE_SHA"
+          git clean -fdx
           remote_ref="$(git -c http.extraheader="$auth_header" ls-remote origin "refs/heads/$delivery_branch")"
           if [ -n "$remote_ref" ]; then
             git -c http.extraheader="$auth_header" fetch --no-tags origin "refs/heads/$delivery_branch:refs/remotes/origin/$delivery_branch"
