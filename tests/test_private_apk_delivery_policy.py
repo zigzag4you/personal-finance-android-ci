@@ -42,6 +42,17 @@ class PrivateApkDeliveryPolicyTests(unittest.TestCase):
         self.assertNotIn("sha256sum", self.workflow)
         self.assertNotIn("base64 -w0", self.workflow)
 
+    def test_delivery_cleans_ephemeral_source_changes_before_branch_switch(self):
+        delivery = self.workflow.split("Commit verified APK to private delivery branch", 1)[1].split(
+            "Record exact-source verification summary", 1
+        )[0]
+        self.assertIn('git reset --hard "$SOURCE_SHA"', delivery)
+        self.assertIn("git clean -fdx", delivery)
+        self.assertLess(delivery.index('git reset --hard "$SOURCE_SHA"'), delivery.index("git checkout -B"))
+        self.assertLess(delivery.index("git clean -fdx"), delivery.index("git checkout -B"))
+        self.assertLess(delivery.index('cp "$apk" "$delivery_dir/PFLITE-debug-$SOURCE_SHA.apk"'),
+                        delivery.index('git reset --hard "$SOURCE_SHA"'))
+
     def test_public_ci_never_uploads_apk_artifacts(self):
         self.assertNotIn("actions/upload-artifact", self.workflow)
         self.assertIn("permissions:\n  contents: read", self.workflow)
