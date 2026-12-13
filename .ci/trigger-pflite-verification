@@ -1,4 +1,4 @@
-Run PFLITE verification against private source 480ea4be5ecbc43bf6594f0b3d6b207064a71293.
+Run PFLITE verification against private source 9e3f958da9d4a129cb41eabe9769631fc8cd0cb1.
 Source branch: product/pflite-experience-redesign
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
