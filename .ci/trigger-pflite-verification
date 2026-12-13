@@ -1,4 +1,4 @@
-Run PFLITE verification against private source 537fbe676fa03be55a649fad4d527f481bbaa028.
+Run PFLITE verification against private source 477630d52b7c15eaaf84b6299f8cda4db8cde9ca.
 Source branch: product/pflite-experience-redesign
 CI workflow: pflite-verification.yml.
 Source repository: zigzag4you/personal-finance-android.
@@ -18,3 +18,12 @@ Run #21 evidence: policy tests, source SHA checkout and app identity passed; mac
 Run #23 result: 714/714 JVM tests passed, lint and debug APK assembly passed; Android instrumentation JUnit XML reports 62/62 passed, 0 failed, 0 skipped. Gradle reported BUILD SUCCESSFUL, but the emulator-runner step failed after the script's separate shell commands lost logcat_pid and kill returned exit 1. Fixed in CI workflow by running the full logcat/Gradle lifecycle inside one bash -c invocation; source SHA unchanged. No APK delivered because the wrapper step failed closed. See CI commit 9beabf0ccce2bead6638b0cbe0e8068ee45e8480.
 Run #22 result: GitHub conclusion cancelled by user before suite completion; macOS Hypervisor/Google ATD boot and ADB passed; 62 tests discovered, 49 started, 48 finished events; cancellation occurred about five seconds after the last test started; no explicit TestRunner failure markers; no complete Android JUnit XML; fail-closed gate blocked delivery. No APK or public artifacts. See private PFLITE runbook and incident PFLITE-Q-0011.
 Retry note: user reports the previously corrected private delivery credential setup is already fixed; rerun the same verified source SHA to test destination write access. This is the routine approved push-marker path only.
+
+
+Run #46 result: source SHA 537fbe676fa03be55a649fad4d527f481bbaa028 completed with 743/743 JVM tests, lint passed, debug APK assembly passed, and 65/65 Android instrumentation tests. Private delivery failed only during branch checkout; no APK was delivered.
+Run #46 root cause: tracked paths docs/quality/INCIDENTS.json (legacy PFLITE) and docs/quality/incidents.json (FINCORE) collided on the macOS case-insensitive filesystem. The PFLITE legacy file was archived to docs/quality/PFLITE_INCIDENTS_LEGACY.json; the colliding path was removed; FINCORE's lowercase register remains untouched.
+Source tree casefold audit at 409af9d4268d33fb4b8710fb2f1bfc400358acaf: 303 tracked paths, zero collisions.
+Public CI guard commit: acc0a5b79cb3a89397cb182dd96a4bd3320cc022.
+Public CI guard tests commit: aa78f34ab28c5bafa876138d0111e08baa713fa6.
+Current source includes transaction tags, tag filtering in history, encrypted backup persistence for tags and appearance mode, the legacy-register path correction, and updated quality/handover state.
+Prior redesign APK Run #29 source 96fb665f260ae09846c8b84ab7e2ee92ffa525bc is older and does not verify this current source pin.
