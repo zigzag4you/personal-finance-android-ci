@@ -56,6 +56,14 @@ class AndroidReportGateTests(unittest.TestCase):
         self.assertEqual(summary["failed"], 1)
         self.assertTrue(any("ANDROID_FAILURE" in p for p in problems))
 
+    def test_failure_diagnostic_includes_bounded_stack_context(self):
+        trace = "at androidx.compose.ui.test.SomeAssertion.check(SomeAssertion.kt:42)"
+        xml = '<testsuite><testcase classname="A" name="bad"><failure message="not displayed">' + trace + '</failure></testcase></testsuite>'
+        self.write("failed.xml", xml)
+        _, problems = inspect_reports(self.root, "success")
+        self.assertTrue(any(trace in p for p in problems))
+        self.assertTrue(all(len(p) < 2000 for p in problems))
+
     def test_non_success_action_fails_even_with_green_xml(self):
         self.write("TEST-pass.xml", '<testsuite><testcase classname="A" name="works"/></testsuite>')
         _, problems = inspect_reports(self.root, "failure")
