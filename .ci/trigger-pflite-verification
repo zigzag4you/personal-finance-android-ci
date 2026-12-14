@@ -1,2 +1,3 @@
 Run PFLITE verification against private source ff3b53cf66025d9b76ee70726a3bb063853d6fc8.
 Source branch: product/pflite-experience-redesign
+Diagnostics: bounded Android JUnit failure messages and stack context enabled.
