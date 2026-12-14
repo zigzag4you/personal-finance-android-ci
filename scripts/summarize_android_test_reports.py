@@ -35,8 +35,11 @@ def inspect_reports(report_root: Path, action_outcome: str):
             if issue is not None:
                 failed += 1
                 name = f"{case.attrib.get('classname', '')}.{case.attrib.get('name', '')}"
-                message = (issue.attrib.get("message") or "").replace("\n", " ")[:300]
-                problems.append(f"ANDROID_FAILURE {name}: {message}")
+                message = " ".join((issue.attrib.get("message") or "").split())
+                detail = " ".join((issue.text or "").split())
+                # Keep assertion/stack context bounded; never dump full instrumentation reports.
+                diagnostic = f"{message} | {detail}".strip(" |")[:1800]
+                problems.append(f"ANDROID_FAILURE {name}: {diagnostic}")
 
     passed = total - failed - skipped
     summary = {"total": total, "failed": failed, "skipped": skipped, "passed": passed, "reports": len(reports)}
