@@ -14,9 +14,21 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
     def test_profile_currency_backup_candidate_is_allowlisted(self):
         self.assertIn("work/pflite-profile-currency-backup-hardening", self.workflow)
 
-    def test_expected_test_inventories_match_backup_candidate(self):
-        self.assertRegex(self.workflow, r"(?m)^\s*expected = 801\s*$")
-        self.assertRegex(self.workflow, r"(?m)^\s*expected = 80\s*$")
+    def test_each_allowlisted_branch_has_its_own_expected_test_inventory(self):
+        expected = {
+            "feature/pflite-iso4217-currency": (792, 80),
+            "product/pflite-experience-redesign": (778, 77),
+            "work/pflite-iso4217-integration": (792, 80),
+            "work/pflite-profile-currency-backup-hardening": (801, 80),
+        }
+        for branch, (jvm, android) in expected.items():
+            self.assertIn(f"{branch})", self.workflow)
+            self.assertIn(f"expected_jvm={jvm}", self.workflow)
+            self.assertIn(f"expected_android={android}", self.workflow)
+        self.assertIn('EXPECTED_JVM_CASES: ${{ steps.source.outputs.expected_jvm }}', self.workflow)
+        self.assertIn('EXPECTED_ANDROID_CASES: ${{ steps.source.outputs.expected_android }}', self.workflow)
+        self.assertIn('expected = int(os.environ["EXPECTED_JVM_CASES"])', self.workflow)
+        self.assertIn('expected = int(os.environ["EXPECTED_ANDROID_CASES"])', self.workflow)
 
     def test_workflow_remains_read_only_and_has_no_delivery_or_upload(self):
         self.assertIn("permissions:\n  contents: read", self.workflow)
