@@ -9,7 +9,7 @@ This repository is a **public CI control plane only**. It must never become a mi
 
 ## Room schema recovery workflow
 
-The manual-only workflow at `.github/workflows/room-schema-recovery.yml` generates historical Room schema snapshots from exact, allowlisted private source commits. Versions v1-v3 have already been recovered and verified; the matrix now covers v1-v6:
+The manual-only workflow at `.github/workflows/room-schema-recovery.yml` generates historical Room schema snapshots from exact, allowlisted private source commits. Versions v1-v3 have already been recovered and verified; the matrix now covers v1-v8:
 
 | Schema | Source commit | Generated identity hash | Entities |
 |---|---|---|---:|
@@ -21,12 +21,14 @@ Generation succeeded across runs `45813789254` and `45814635637`. v2 required a 
 
 The workflow checks out only the fixed historical revisions, runs the configured Room KSP task, validates version, generated identity hash and exact entity set, removes the private checkout and Gradle state, then publishes only one allowlisted schema JSON per short-lived artifact (one-day retention).
 
-**Schema v4-v6 recovery was added on 2026-12-11 but has not been dispatched.** The historical source revisions are pinned to the commits that declare Room database versions 4, 5 and 6 respectively:
-- v4: `89a0cb9852696777a13d724112eb827cb2662bcd`
-- v5: `42afa59bf1d296c542bf2f7b720d2fcf45320861`
-- v6: `d691f9dd94739bd0e6657ff3ee561ba547265a5c`
+**Schema v4-v8 recovery is configured but has not been dispatched.** The historical source revisions are pinned to the commits that declare Room database versions 4 through 8:
+- v4: `89a0cb9852696777a13d724112eb827cb2662bcd` — 12 entities
+- v5: `42afa59bf1d296c542bf2f7b720d2fcf45320861` — 12 entities
+- v6: `d691f9dd94739bd0e6657ff3ee561ba547265a5c` — 12 entities
+- v7: `7f913791488167ee98ef9b6bc236d3e96eaae05f` — 15 entities
+- v8: `a651ca7efaceba8ee81f3a65a9ab39b2c95e577e` — 16 entities
 
-Each revision declares the same 12 Room entities; the workflow validates the exact expected table set, generated version and identity hash. These are source-verified pins, not evidence that the schemas have already been generated. Dispatch remains manual-only and requires explicit authorization.
+The exact historical `FinanceDatabase.kt` declarations were re-read at all five source anchors. The workflow validates the expected entity table set, generated schema version and generated identity hash. These are source-verified pins, not evidence that schemas v4-v8 have already been generated. Dispatch remains manual-only and requires explicit authorization; the workflow publishes only generated schema JSON artifacts with one-day retention.
 
 
 ## Room migration validation workflow
