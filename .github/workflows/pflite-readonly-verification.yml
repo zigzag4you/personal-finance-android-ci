@@ -71,7 +71,7 @@ jobs:
           fi
           source_branch="${branch_line#"$branch_prefix"}"
           case "$source_branch" in
-            feature/pflite-iso4217-currency|product/pflite-experience-redesign) ;;
+            feature/pflite-iso4217-currency|product/pflite-experience-redesign|work/pflite-iso4217-integration) ;;
             *)
               echo "::error::Source branch is not approved for read-only PFLITE verification."
               exit 1
@@ -173,7 +173,7 @@ jobs:
                   skipped += case.find("skipped") is not None
                   failed += case.find("failure") is not None or case.find("error") is not None
           print(f"PFLITE_JVM_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          expected = 784
+          expected = 789
           if total != expected or failed or skipped:
               raise SystemExit(f"Expected {expected} JVM cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
@@ -229,7 +229,7 @@ jobs:
                   skipped += case.find("skipped") is not None
                   failed += case.find("failure") is not None or case.find("error") is not None
           print(f"PFLITE_ANDROID_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          expected = 77
+          expected = 79
           if total != expected or failed or skipped:
               raise SystemExit(f"Expected {expected} Android cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
