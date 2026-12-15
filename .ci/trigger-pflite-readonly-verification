@@ -1,0 +1,3 @@
+Run PFLITE read-only verification against private source 4fcb3209dc5bece912edecf1aee9d8830acbdc72.
+Source branch: feature/pflite-iso4217-currency
+Scope: exact-SHA JVM tests, Android instrumentation, Lint and local-only debug APK/Android test APK assembly. This read-only workflow uses only PRIVATE_REPO_READ_TOKEN, grants contents:read, uploads no artifacts, performs no private APK delivery, and has no write-capable private repository credential.
