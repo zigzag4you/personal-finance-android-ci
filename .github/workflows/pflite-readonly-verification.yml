@@ -229,7 +229,7 @@ jobs:
                   skipped += case.find("skipped") is not None
                   failed += case.find("failure") is not None or case.find("error") is not None
           print(f"PFLITE_ANDROID_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          expected = 79
+          expected = 80
           if total != expected or failed or skipped:
               raise SystemExit(f"Expected {expected} Android cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
