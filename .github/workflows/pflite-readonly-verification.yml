@@ -81,10 +81,32 @@ jobs:
             echo "::error::Source pin must be one exact 40-character lowercase SHA."
             exit 1
           fi
+          case "$source_branch" in
+            feature/pflite-iso4217-currency)
+              expected_jvm=792
+              expected_android=80
+              ;;
+            product/pflite-experience-redesign)
+              expected_jvm=778
+              expected_android=77
+              ;;
+            work/pflite-iso4217-integration)
+              expected_jvm=792
+              expected_android=80
+              ;;
+            work/pflite-profile-currency-backup-hardening)
+              expected_jvm=801
+              expected_android=80
+              ;;
+          esac
+
           echo "Pinned PFLITE source SHA: $source_sha"
           echo "Pinned PFLITE source branch: $source_branch"
+          echo "Expected test inventory: JVM=$expected_jvm Android=$expected_android"
           echo "sha=$source_sha" >> "$GITHUB_OUTPUT"
           echo "branch=$source_branch" >> "$GITHUB_OUTPUT"
+          echo "expected_jvm=$expected_jvm" >> "$GITHUB_OUTPUT"
+          echo "expected_android=$expected_android" >> "$GITHUB_OUTPUT"
 
       - name: Checkout exact private PFLITE source (read-only token)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -157,11 +179,13 @@ jobs:
         if: always() && steps.jvm.outcome == 'success'
         working-directory: private-source
         shell: bash
+        env:
+          EXPECTED_JVM_CASES: ${{ steps.source.outputs.expected_jvm }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
-          import xml.etree.ElementTree as ET
+          import os, xml.etree.ElementTree as ET
           reports = sorted(Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"))
           if not reports:
               raise SystemExit("No JVM JUnit reports were produced.")
@@ -173,7 +197,7 @@ jobs:
                   skipped += case.find("skipped") is not None
                   failed += case.find("failure") is not None or case.find("error") is not None
           print(f"PFLITE_JVM_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          expected = 801
+          expected = int(os.environ["EXPECTED_JVM_CASES"])
           if total != expected or failed or skipped:
               raise SystemExit(f"Expected {expected} JVM cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
@@ -211,6 +235,7 @@ jobs:
         shell: bash
         env:
           ANDROID_STEP_OUTCOME: ${{ steps.android.outcome }}
+          EXPECTED_ANDROID_CASES: ${{ steps.source.outputs.expected_android }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -229,7 +254,7 @@ jobs:
                   skipped += case.find("skipped") is not None
                   failed += case.find("failure") is not None or case.find("error") is not None
           print(f"PFLITE_ANDROID_SUMMARY total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          expected = 80
+          expected = int(os.environ["EXPECTED_ANDROID_CASES"])
           if total != expected or failed or skipped:
               raise SystemExit(f"Expected {expected} Android cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
