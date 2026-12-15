@@ -15,11 +15,11 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertIn("work/pflite-profile-currency-backup-hardening", self.workflow)
 
     def test_expected_test_inventories_match_backup_candidate(self):
-        self.assertRegex(self.workflow, r"(?m)^\\s*expected = 801\\s*$")
-        self.assertRegex(self.workflow, r"(?m)^\\s*expected = 80\\s*$")
+        self.assertRegex(self.workflow, r"(?m)^\s*expected = 801\s*$")
+        self.assertRegex(self.workflow, r"(?m)^\s*expected = 80\s*$")
 
     def test_workflow_remains_read_only_and_has_no_delivery_or_upload(self):
-        self.assertIn("permissions:\\n  contents: read", self.workflow)
+        self.assertIn("permissions:\n  contents: read", self.workflow)
         self.assertIn("secrets.PRIVATE_REPO_READ_TOKEN", self.workflow)
         self.assertNotIn("PFLITE_PRIVATE_REPO_WRITE_TOKEN", self.workflow)
         self.assertNotIn("actions/upload-artifact", self.workflow)
