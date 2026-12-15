@@ -143,6 +143,6 @@ The workflow `.github/workflows/pflite-readonly-verification.yml` is the no-deli
 - Gates: public control-file tests, exact source checkout/identity, case-fold path collision check, JVM tests, Lint, debug app/test APK assembly, Google ATD instrumentation, fail-closed JUnit report validation and private-checkout cleanup.
 - It uploads no artifacts, performs no private APK delivery, and uses no write-capable private-repository credential. APK assembly is local and ephemeral.
 - Approved source branches: `feature/pflite-iso4217-currency`, `product/pflite-experience-redesign`, and `work/pflite-iso4217-integration`.
-- Current integrated source inventory gate: 792 JVM tests and 79 Android instrumentation tests. Update both expected counts whenever authored test inventory changes, and review the workflow's exact-source/cleanup behavior before dispatch.
+- Current integrated source inventory gate: 792 JVM tests and 80 Android instrumentation tests. Update both expected counts whenever authored test inventory changes, and review the workflow's exact-source/cleanup behavior before dispatch.
 
 Do not confuse this read-only workflow with `.github/workflows/pflite-verification.yml`, which includes the separately authorized private APK delivery path. Use the read-only workflow for routine exact-SHA validation unless a distinct delivery run has been explicitly authorized.
