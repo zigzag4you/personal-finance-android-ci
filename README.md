@@ -142,7 +142,9 @@ The workflow `.github/workflows/pflite-readonly-verification.yml` is the no-deli
 - Workflow permissions: `contents: read`.
 - Gates: public control-file tests, exact source checkout/identity, case-fold path collision check, JVM tests, Lint, debug app/test APK assembly, Google ATD instrumentation, fail-closed JUnit report validation and private-checkout cleanup.
 - It uploads no artifacts, performs no private APK delivery, and uses no write-capable private-repository credential. APK assembly is local and ephemeral.
-- Approved source branches: `feature/pflite-iso4217-currency`, `product/pflite-experience-redesign`, and `work/pflite-iso4217-integration`.
-- Current integrated source inventory gate: 792 JVM tests and 80 Android instrumentation tests. Update both expected counts whenever authored test inventory changes, and review the workflow's exact-source/cleanup behavior before dispatch.
+- Approved source branches: `feature/pflite-iso4217-currency`, `product/pflite-experience-redesign`, `work/pflite-iso4217-integration`, and `work/pflite-profile-currency-backup-hardening`.
+- Current Q0038 backup-hardening candidate inventory gate: 801 JVM tests and 80 Android instrumentation tests. The prior ISO integration candidate was verified by read-only Run #5 (`49613164710`) on SHA `c86da38f8495314effc86aeb3f71bd36ea83a8ff` with 792/792 JVM and 80/80 Android tests, zero failures/skips, Lint, local APK assemblies, complete reports and cleanup all passing; no artifacts were uploaded.
+- Draft PR #2 is open for ISO integration review only: https://github.com/zigzag4you/personal-finance-android/pull/2. It remains unmerged.
+- Update both expected counts whenever authored test inventory changes, and review the workflow's exact-source/cleanup behavior before dispatch.
 
 Do not confuse this read-only workflow with `.github/workflows/pflite-verification.yml`, which includes the separately authorized private APK delivery path. Use the read-only workflow for routine exact-SHA validation unless a distinct delivery run has been explicitly authorized.
