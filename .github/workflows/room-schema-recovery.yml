@@ -2,6 +2,9 @@ name: Generate historical Room schemas
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.ci/trigger-room-schema-recovery'
 
 permissions: {}
 
