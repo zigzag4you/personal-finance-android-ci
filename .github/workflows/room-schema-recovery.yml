@@ -32,6 +32,10 @@ jobs:
             source_sha: 42afa59bf1d296c542bf2f7b720d2fcf45320861
           - version: 6
             source_sha: d691f9dd94739bd0e6657ff3ee561ba547265a5c
+          - version: 7
+            source_sha: 7f913791488167ee98ef9b6bc236d3e96eaae05f
+          - version: 8
+            source_sha: a651ca7efaceba8ee81f3a65a9ab39b2c95e577e
 
     steps:
       - name: Verify private source credential is configured
@@ -154,6 +158,8 @@ jobs:
               4: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records"},
               5: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records"},
               6: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records"},
+              7: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records", "recurring_obligations", "obligation_occurrences", "obligation_payments"},
+              8: {"ledger_accounts", "journal_entries", "journal_lines", "audit_events", "accounting_periods", "accounting_period_audit_events", "legacy_import_archives", "legacy_conversion_stages", "people", "debt_positions", "debt_settlements", "historical_financial_records", "recurring_obligations", "obligation_occurrences", "obligation_payments", "app_preferences"},
           }[expected]
           actual_tables = {entity.get("tableName") for entity in database.get("entities", [])}
           if actual_tables != expected_tables:
