@@ -1,0 +1,1 @@
+Run the historical Room schema recovery workflow after schema-only source isolation for v7-v8. Preserve the exact pinned private source SHAs; no private repository writes or public artifacts beyond one-day JSON schema outputs.
