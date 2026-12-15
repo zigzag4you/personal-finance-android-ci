@@ -96,6 +96,62 @@ jobs:
           }
           KOTLIN
 
+      - name: Isolate exact Room entities for v7-v8 schema export
+        if: matrix.version >= 7
+        shell: bash
+        working-directory: private-source
+        run: |
+          set +x
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          source_root = Path("app/src/main/java")
+          package_root = source_root / "com/zigzag4you/personalfinance/persistence/room"
+          database_file = package_root / "FinanceDatabase.kt"
+          entity_root = package_root / "entity"
+          dao_root = package_root / "dao"
+          if not database_file.is_file() or not entity_root.is_dir():
+              raise SystemExit("Historical Room database or entity sources are missing.")
+
+          database_source = database_file.read_text(encoding="utf-8")
+          dao_names = sorted(set(re.findall(
+              r"^import\s+com\.zigzag4you\.personalfinance\.persistence\.room\.dao\.([A-Za-z0-9_]+)\s*$",
+              database_source,
+              re.MULTILINE,
+          )))
+          if not dao_names:
+              raise SystemExit("No historical Room DAO declarations were found.")
+
+          for source in source_root.rglob("*.kt"):
+              if source == database_file or entity_root in source.parents:
+                  continue
+              source.unlink()
+
+          dao_root.mkdir(parents=True, exist_ok=True)
+          for source in dao_root.glob("*.kt"):
+              source.unlink()
+          for name in dao_names:
+              (dao_root / f"{name}.kt").write_text(
+                  f"""package com.zigzag4you.personalfinance.persistence.room.dao
+
+          import androidx.room3.Dao
+
+          @Dao
+          interface {name}
+          """,
+                  encoding="utf-8",
+              )
+
+          print(
+              f"Schema-only source isolation retained the exact historical "
+              f"@Database and {len(list(entity_root.glob('*.kt')))} @Entity source files; "
+              f"replaced {len(dao_names)} DAO implementations with empty compile-only interfaces. "
+              "No entity, field, index, foreign key, or database-version source was changed."
+          )
+          PY
+
       - name: Verify toolchain and generate Room schema
         shell: bash
         working-directory: private-source
@@ -125,10 +181,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/room-schema-output"
           if ! bash ./gradlew :app:kspDebugKotlin --no-daemon --no-build-cache > "$RUNNER_TEMP/room-ksp.log" 2>&1; then
             echo "::error::Room KSP schema generation failed for source revision $EXPECTED_SOURCE_SHA."
-            # Emit only compiler/task diagnostics; redact private workspace paths and never print source lines.
-            grep -E '(^e: file://|^w: file://|^\* What went wrong:|^Execution failed for task|^FAILURE: Build failed|^Caused by:)' "$RUNNER_TEMP/room-ksp.log" \
-              | sed -E 's#file:///home/runner/work/[^:]+#<private-source-file>#g' \
-              | head -n 20 || true
+                        # Emit concise diagnostics only; never print source lines or credentials.
+            grep -E '(^e:|^w:|^\* What went wrong:|^Execution failed for task|^FAILURE: Build failed|^Caused by:|Could not resolve|Could not find|No matching variant|Unsupported class file)' "$RUNNER_TEMP/room-ksp.log" \
+              | sed -E 's#file:///home/runner/work/[^: ]+#<private-source-file>#g; s#/home/runner/work/[^: ]+#<private-workspace>#g' \
+              | head -n 40 || true
             exit 1
           fi
 
