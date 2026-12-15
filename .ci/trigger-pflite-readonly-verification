@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 8b833a6f77573b0ba8bbdb7fb80d7c337c3f2bac
-Source branch: work/pflite-profile-currency-backup-hardening
-Scope: Q0038 profile currency SharedPreferences backup/restore hardening; 801 JVM and 80 Android tests; read-only, no delivery
+Run PFLITE read-only verification against private source 9b3450e81a026defa1f328c8134013df53d71f01
+Source branch: product/pflite-experience-redesign
+Scope: PFLITE-Q-0039 signed monthly trend chart; application code c0616dea20097e089b099cf5f7dfc7da24cc1954; expected 778 JVM and 78 Android; read-only, no artifacts, no delivery
