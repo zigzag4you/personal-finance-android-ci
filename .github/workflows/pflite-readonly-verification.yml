@@ -229,6 +229,48 @@ jobs:
           script: |
             bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
 
+      - name: Emit Android instrumentation diagnostics before cleanup
+        if: always() && steps.android.outcome != 'skipped'
+        working-directory: private-source
+        shell: bash
+        run: |
+          set +e
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          root_dir = Path("app/build/outputs/androidTest-results")
+          reports = sorted(root_dir.rglob("*.xml")) if root_dir.exists() else []
+          print(f"ANDROID_DIAGNOSTICS reports={len(reports)} root={root_dir}")
+          for report in reports:
+              try:
+                  root = ET.parse(report).getroot()
+              except (OSError, ET.ParseError) as exc:
+                  print(f"ANDROID_REPORT_INVALID {report}: {exc}")
+                  continue
+              cases = list(root.iter("testcase"))
+              failures = []
+              for case in cases:
+                  issue = case.find("failure")
+                  if issue is None:
+                      issue = case.find("error")
+                  if issue is not None:
+                      name = f"{case.attrib.get('classname', '')}.{case.attrib.get('name', '')}"
+                      failures.append((name, issue.attrib.get("message", ""), issue.text or ""))
+              print(f"ANDROID_REPORT {report} cases={len(cases)} failures={len(failures)}")
+              for name, message, detail in failures:
+                  print(f"ANDROID_FAILURE {name}: {message[:600]}")
+                  for line in detail.splitlines()[:60]:
+                      print(f"  {line[:500]}")
+          PY
+          if [ -f "$RUNNER_TEMP/pflite-readonly-logcat.txt" ]; then
+            echo "ANDROID_LOGCAT_DIAGNOSTICS_BEGIN"
+            grep -E 'FATAL EXCEPTION|AndroidRuntime|SQLiteLog|Room|AssertionError|Exception|Caused by|E/|F/' "$RUNNER_TEMP/pflite-readonly-logcat.txt" | tail -n 160 || true
+            echo "ANDROID_LOGCAT_DIAGNOSTICS_END"
+          else
+            echo "No filtered Android logcat file was produced."
+          fi
+
       - name: Require complete Android instrumentation report
         if: always() && steps.android.outcome != 'skipped'
         working-directory: private-source
