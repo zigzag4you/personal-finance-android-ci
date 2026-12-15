@@ -131,3 +131,18 @@ The active PFLITE source branch is `product/pflite-experience-redesign` in the p
 - Run #46 (`49155359287`) is queued against exact redesign source `537fbe676fa03be55a649fad4d527f481bbaa028`, after the People & Payees historical-name resolution fix and QP-0010 incident linkage. It uses the corrected delivery workflow and is the current exact-head gate.
 - Shared preventive pattern `QP-0010` records the reusable control: stage the verified APK/manifest outside the source checkout, then reset/clean the pinned source worktree before switching to the private delivery branch. Local supporting incident: `PFLITE-Q-0019`.
 - No APK or source-bearing artifact is uploaded to this public CI repository.
+
+
+## PFLITE read-only exact-SHA verification
+
+The workflow `.github/workflows/pflite-readonly-verification.yml` is the no-delivery verification path. It is triggered by updating `.ci/trigger-pflite-readonly-verification` on `main` or by manual dispatch. The marker pins one exact 40-character private source SHA and names the source branch.
+
+- Runner: standard `macos-15-intel` GitHub-hosted runner.
+- Private source access: `PRIVATE_REPO_READ_TOKEN` only, read-only and restricted to the private PFLITE source repository.
+- Workflow permissions: `contents: read`.
+- Gates: public control-file tests, exact source checkout/identity, case-fold path collision check, JVM tests, Lint, debug app/test APK assembly, Google ATD instrumentation, fail-closed JUnit report validation and private-checkout cleanup.
+- It uploads no artifacts, performs no private APK delivery, and uses no write-capable private-repository credential. APK assembly is local and ephemeral.
+- Approved source branches: `feature/pflite-iso4217-currency`, `product/pflite-experience-redesign`, and `work/pflite-iso4217-integration`.
+- Current integrated source inventory gate: 789 JVM tests and 79 Android instrumentation tests. Update both expected counts whenever authored test inventory changes, and review the workflow's exact-source/cleanup behavior before dispatch.
+
+Do not confuse this read-only workflow with `.github/workflows/pflite-verification.yml`, which includes the separately authorized private APK delivery path. Use the read-only workflow for routine exact-SHA validation unless a distinct delivery run has been explicitly authorized.
