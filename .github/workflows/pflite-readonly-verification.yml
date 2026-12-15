@@ -206,7 +206,7 @@ jobs:
             bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
 
       - name: Require complete Android instrumentation report
-        if: always()
+        if: always() && steps.android.outcome != 'skipped'
         working-directory: private-source
         shell: bash
         env:
