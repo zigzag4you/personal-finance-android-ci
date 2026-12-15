@@ -21,7 +21,7 @@ class RoomSchemaRecoveryContractTests(unittest.TestCase):
         }
         for version, sha in pins.items():
             with self.subTest(version=version):
-                self.assertIn(f"- version: {version}\n            source_sha: {sha}", self.workflow)
+                self.assertIn(f"version: {version}\n            source_sha: {sha}", self.workflow)
 
     def test_expected_entity_sets_include_v7_and_v8_tables(self):
         self.assertIn('7: {"ledger_accounts"', self.workflow)
