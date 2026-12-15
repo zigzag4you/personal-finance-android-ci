@@ -150,3 +150,17 @@ The workflow `.github/workflows/pflite-readonly-verification.yml` is the no-deli
 - Update both expected counts whenever authored test inventory changes, and review the workflow's exact-source/cleanup behavior before dispatch.
 
 Do not confuse this read-only workflow with `.github/workflows/pflite-verification.yml`, which includes the separately authorized private APK delivery path. Use the read-only workflow for routine exact-SHA validation unless a distinct delivery run has been explicitly authorized.
+
+
+## PFLITE read-only verification inventories
+
+The read-only exact-SHA workflow selects a fail-closed expected test inventory from the allowlisted source branch. The branch mapping is duplicated in `tests/test_pflite_readonly_contract.py` so the CI control suite detects drift:
+
+| Private source branch | JVM cases | Android instrumentation cases |
+|---|---:|---:|
+| `feature/pflite-iso4217-currency` | 792 | 80 |
+| `product/pflite-experience-redesign` | 778 | 78 |
+| `work/pflite-iso4217-integration` | 792 | 80 |
+| `work/pflite-profile-currency-backup-hardening` | 801 | 80 |
+
+All branches use the same read-only private-source token, exact 40-character source pin, zero-failure/zero-skip report gates, no artifact upload and no private APK delivery.
