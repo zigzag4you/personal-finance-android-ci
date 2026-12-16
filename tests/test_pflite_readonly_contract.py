@@ -42,8 +42,14 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
 
     def test_android_verification_uses_ubuntu_with_linux_kvm_not_macos(self):
         self.assertIn("runs-on: ubuntu-24.04", self.workflow)
+        self.assertIn("Grant ephemeral runner access to Linux KVM device", self.workflow)
+        self.assertIn("sudo chmod 666 /dev/kvm", self.workflow)
         self.assertIn("Verify Linux KVM acceleration", self.workflow)
         self.assertIn("/dev/kvm", self.workflow)
+        self.assertLess(
+            self.workflow.index("Grant ephemeral runner access to Linux KVM device"),
+            self.workflow.index("Verify Linux KVM acceleration"),
+        )
         self.assertIn("-gpu swiftshader_indirect", self.workflow)
         self.assertNotIn("macos-", self.workflow)
         self.assertNotIn("kern.hv_support", self.workflow)
