@@ -159,7 +159,7 @@ The read-only exact-SHA workflow selects a fail-closed expected test inventory f
 | Private source branch | JVM cases | Android instrumentation cases |
 |---|---:|---:|
 | `feature/pflite-iso4217-currency` | 792 | 80 |
-| `product/pflite-experience-redesign` | 778 | 81 |
+| `product/pflite-experience-redesign` | 778 | 82 |
 | `work/pflite-iso4217-integration` | 792 | 80 |
 | `work/pflite-profile-currency-backup-hardening` | 801 | 80 |
 
