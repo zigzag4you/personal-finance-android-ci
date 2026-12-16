@@ -159,7 +159,7 @@ The read-only exact-SHA workflow selects a fail-closed expected test inventory f
 | Private source branch | JVM cases | Android instrumentation cases |
 |---|---:|---:|
 | `feature/pflite-iso4217-currency` | 792 | 80 |
-| `product/pflite-experience-redesign` | 778 | 78 |
+| `product/pflite-experience-redesign` | 778 | 81 |
 | `work/pflite-iso4217-integration` | 792 | 80 |
 | `work/pflite-profile-currency-backup-hardening` | 801 | 80 |
 
@@ -168,6 +168,6 @@ All branches use the same read-only private-source token, exact 40-character sou
 
 ## PFLITE experience-redesign verification runner — 2026-12-16
 
-The exact-SHA PFLITE read-only verification workflow now runs on `ubuntu-24.04`, not macOS. This is an Android-only Kotlin/Compose project; Linux is the appropriate standard runner for Gradle, Android SDK, x86_64 Google ATD instrumentation, and APK assembly. The workflow fails early with a clear diagnostic if `/dev/kvm` is absent or inaccessible, and uses the Linux SwiftShader software-rendering path for the headless emulator. The concurrency group is versioned for the Ubuntu runner so a stale queued macOS run cannot block the new lane.
+The exact-SHA PFLITE read-only verification workflow runs on `ubuntu-24.04`, not macOS. This is an Android-only Kotlin/Compose project; Linux is the appropriate standard runner for Gradle, Android SDK, x86_64 Google ATD instrumentation, and APK assembly. GitHub-hosted Ubuntu runners expose `/dev/kvm` as `root:kvm` mode `0660`, which may exclude the runner process. On this disposable hosted runner only, the workflow grants local processes access to that device with `sudo chmod 666 /dev/kvm`, then independently verifies read/write access before emulator startup. This does not change repository permissions or credentials. The emulator uses the Linux SwiftShader software-rendering path headlessly, and the concurrency group is versioned for Ubuntu.
 
 Security boundaries are unchanged: the workflow has `contents: read`, checks out the exact private source SHA with the dedicated read-only token, disables persisted checkout credentials, removes the private checkout/build state, and does not upload artifacts or write to the private repository. The source SHA remains pinned by `.ci/trigger-pflite-readonly-verification`; a new run is dispatched only after this workflow change is in place.
