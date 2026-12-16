@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source a56476ff25475647b117b7b146f3d42fef887a0a
+Run PFLITE read-only verification against private source 21e35b1716bc0d80a1e8f9f44109d08edc5830b9
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: verify DAO test-double parity and KVM runner permission fixes; full JVM test inventory, lint and APK assembly; KVM and Android instrumentation including migrated SQLCipher v1->v8 backup/restore and editable About identity persistence; read-only private checkout, no artifacts, no delivery
+Scope: exact-head verification of the bilingual editable About identity screen and locale-switch Compose regression test; 778 JVM and 82 Android instrumentation cases; lint; app and Android-test APK assembly; historical SQLCipher/Room v1-to-v8 migration with encrypted backup/restore and all seven About identity fields; KVM access; complete JUnit report gates; read-only private checkout and cleanup; no artifacts, no APK delivery, no private-source writes
