@@ -1,5 +1,6 @@
-Run PFLITE read-only verification against private source b3d3f2b58cc8e8f6d47b0ab9ad4f8cae6b697b00
+Run PFLITE read-only verification against private source c15a162619b6375c970f0fda58cc65edaad7cb2e
 Source branch: product/pflite-experience-redesign
-Scope: verify historical SQLCipher v1->v8 audit enum normalization; end-to-end migrated database snapshot/codec/encrypted restore; all seven editable About identity fields survive backup/restore; complete JVM and Android inventories, lint and APK assembly; read-only source checkout, no artifacts, no delivery
+Scope: verify v1->v8 and v7->v8 SQLCipher audit event normalization; migrated Room backup snapshot validation, codec and encrypted restore; all seven editable About identity preferences survive restore; complete JVM and Android test inventories, lint and APK assembly; read-only source checkout, no artifacts, no delivery
+
 
 
