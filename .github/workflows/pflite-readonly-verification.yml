@@ -12,13 +12,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: pflite-readonly-verification
+  group: pflite-readonly-verification-ubuntu24
   cancel-in-progress: false
 
 jobs:
   verify:
     name: PFLITE build, JVM tests, lint and Android instrumentation (no delivery)
-    runs-on: macos-15-intel
+    runs-on: ubuntu-24.04
     timeout-minutes: 165
     permissions:
       contents: read
@@ -202,14 +202,21 @@ jobs:
               raise SystemExit(f"Expected {expected} JVM cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
 
-      - name: Verify macOS hardware virtualization support
+      - name: Verify Linux KVM acceleration
         shell: bash
         run: |
           set -euo pipefail
-          if [ "$(sysctl -n kern.hv_support)" != "1" ]; then
-            echo "::error::The macOS runner does not expose Hypervisor.framework acceleration."
+          if [ ! -e /dev/kvm ]; then
+            echo "::error::The Ubuntu runner does not expose /dev/kvm; Android x86_64 instrumentation cannot run safely."
             exit 1
           fi
+          if [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
+            echo "::error::The runner user cannot access /dev/kvm."
+            ls -l /dev/kvm || true
+            exit 1
+          fi
+          ls -l /dev/kvm
+          echo "Linux KVM is present and accessible."
 
       - name: Run Android instrumentation on Google ATD
         id: android
@@ -224,7 +231,7 @@ jobs:
           heap-size: 512M
           emulator-boot-timeout: 1200
           disable-animations: true
-          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
           script: |
             bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
