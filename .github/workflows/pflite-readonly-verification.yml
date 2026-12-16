@@ -87,7 +87,7 @@ jobs:
               expected_android=80
               ;;
             product/pflite-experience-redesign)
-              expected_jvm=778
+              expected_jvm=779
               expected_android=82
               ;;
             work/pflite-iso4217-integration)
