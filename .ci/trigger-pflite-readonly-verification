@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source a5a4969901513372e9be89fc4d5bc54be9a146ba
+Run PFLITE read-only verification against private source 0489b7938f963ce52dc394df0f9f700eb4dd727b
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: v1->v8 and v7->v8 SQLCipher migration normalize legacy audit events; migrated Room snapshot/codec/encrypted restore; all seven editable About identity fields survive restore; full JVM/Android inventories, lint and APK assembly; read-only source checkout, no artifacts, no delivery
+Scope: plugin marker resolution after Maven Central HTTP 429 mitigation; v1->v8 and v7->v8 SQLCipher migration; migrated Room snapshot/codec/encrypted restore; all seven editable About identity fields survive restore; full JVM/Android inventories, lint and APK assembly; read-only source checkout, no artifacts, no delivery
