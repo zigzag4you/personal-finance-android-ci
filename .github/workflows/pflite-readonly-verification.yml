@@ -202,6 +202,19 @@ jobs:
               raise SystemExit(f"Expected {expected} JVM cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
 
+      - name: Grant ephemeral runner access to Linux KVM device
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -c /dev/kvm ]; then
+            echo "::error::The Ubuntu runner does not expose a Linux KVM character device."
+            exit 1
+          fi
+          # GitHub-hosted runners are disposable; grant this job's local processes
+          # access to the device without changing repository or credential permissions.
+          sudo chmod 666 /dev/kvm
+          stat -c 'KVM device permissions after ephemeral adjustment: %A %U:%G' /dev/kvm
+
       - name: Verify Linux KVM acceleration
         shell: bash
         run: |
