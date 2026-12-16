@@ -40,6 +40,14 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertGreaterEqual(self.workflow.count("persist-credentials: false"), 2)
         self.assertIn('rm -rf "$GITHUB_WORKSPACE/private-source"', self.workflow)
 
+    def test_android_verification_uses_ubuntu_with_linux_kvm_not_macos(self):
+        self.assertIn("runs-on: ubuntu-24.04", self.workflow)
+        self.assertIn("Verify Linux KVM acceleration", self.workflow)
+        self.assertIn("/dev/kvm", self.workflow)
+        self.assertIn("-gpu swiftshader_indirect", self.workflow)
+        self.assertNotIn("macos-", self.workflow)
+        self.assertNotIn("kern.hv_support", self.workflow)
+
     def test_source_pin_is_validated_and_no_fallback_is_defined(self):
         self.assertIn('source_sha="${source_line#"$prefix"}"', self.workflow)
         self.assertIn('if [ "${#source_sha}" -ne 40 ]', self.workflow)
