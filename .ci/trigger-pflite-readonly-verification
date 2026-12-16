@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source da2b12653de0e1d1eaa1a1519dc66fc3fb476430
+Run PFLITE read-only verification against private source e5dec364126fe02c96f680e67582d9f86b888bd0
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
 Retry note: CI now retries transient Maven Central HTTP 429 responses with bounded backoff; source SHA remains unchanged.
