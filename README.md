@@ -164,3 +164,10 @@ The read-only exact-SHA workflow selects a fail-closed expected test inventory f
 | `work/pflite-profile-currency-backup-hardening` | 801 | 80 |
 
 All branches use the same read-only private-source token, exact 40-character source pin, zero-failure/zero-skip report gates, no artifact upload and no private APK delivery.
+
+
+## PFLITE experience-redesign verification runner — 2026-12-16
+
+The exact-SHA PFLITE read-only verification workflow now runs on `ubuntu-24.04`, not macOS. This is an Android-only Kotlin/Compose project; Linux is the appropriate standard runner for Gradle, Android SDK, x86_64 Google ATD instrumentation, and APK assembly. The workflow fails early with a clear diagnostic if `/dev/kvm` is absent or inaccessible, and uses the Linux SwiftShader software-rendering path for the headless emulator. The concurrency group is versioned for the Ubuntu runner so a stale queued macOS run cannot block the new lane.
+
+Security boundaries are unchanged: the workflow has `contents: read`, checks out the exact private source SHA with the dedicated read-only token, disables persisted checkout credentials, removes the private checkout/build state, and does not upload artifacts or write to the private repository. The source SHA remains pinned by `.ci/trigger-pflite-readonly-verification`; a new run is dispatched only after this workflow change is in place.
