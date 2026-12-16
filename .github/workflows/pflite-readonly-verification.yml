@@ -173,7 +173,26 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info
+          gradle_log="$RUNNER_TEMP/pflite-gradle-verification.log"
+          for attempt in 1 2 3; do
+            if bash ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain >"$gradle_log" 2>&1; then
+              cat "$gradle_log"
+              rm -f "$gradle_log"
+              exit 0
+            else
+              gradle_status=$?
+            fi
+
+            if grep -q 'HTTP 429' "$gradle_log" && [ "$attempt" -lt 3 ]; then
+              echo "::warning::Gradle dependency repository returned HTTP 429; retrying exact same source and tasks after backoff (attempt $attempt/3)."
+              sleep "$((attempt * 25))"
+              continue
+            fi
+
+            cat "$gradle_log"
+            rm -f "$gradle_log"
+            exit "$gradle_status"
+          done
 
       - name: Require complete JVM test report
         if: always() && steps.jvm.outcome == 'success'
