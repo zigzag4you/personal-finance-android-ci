@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source fb691a35854ad1c4b5a9b4fba7161c4f6cce5d29
+Run PFLITE read-only verification against private source fa2071ca5209edfc7b20ff22eb9e7061a36c7b82
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
 Retry note: the preceding trigger parser rejected a noncanonical first-line prefix before checkout; this retry uses the required exact trigger sentence. No source code changes.
