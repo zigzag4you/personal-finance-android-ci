@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source 063f112d7fbd442a33c673fcecb122cd9abd8527
+Run PFLITE read-only verification against private source 3c6300634195b0d8e1b0473f049c3b638bfd5705
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
 Retry note: CI now retries transient Maven Central HTTP 429 responses with bounded backoff; source SHA remains unchanged.
-Scope: verify exact-head debt void/retention, visible voided-debt history, settlement guard, atomic reversal/audit rollback, v8-to-v9 migration, and voided-debt portable backup restore into a separate database, plus existing PFLITE product checks. Require 780 JVM and 86 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, full report gates, KVM verification and private checkout cleanup; no artifacts, no APK delivery, no private-source writes.
+Scope: verify exact-head debt void/retention, visible voided-debt history, settlement guard, atomic reversal/audit rollback, v8-to-v9 migration, and voided-debt portable backup restore into a separate database with a dedicated opening-equity journal and exact inverse reversal, plus existing PFLITE product checks. Require 780 JVM and 86 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, full report gates, KVM verification and private checkout cleanup; no artifacts, no APK delivery, no private-source writes.
