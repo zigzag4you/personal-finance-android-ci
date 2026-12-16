@@ -1,4 +1,5 @@
-Run PFLITE read-only verification against private source fb691a35854ad1c4b5a9b4fba7161c4f6cce5d29
+Retry PFLITE read-only verification against private source fb691a35854ad1c4b5a9b4fba7161c4f6cce5d29
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: verify durable first-run existing-debt resumption; setup intent is synchronously persisted, restored DEBTS route overrides stale saved navigation state, and bilingual explicit completion synchronously clears pending state. Require 779 JVM and 82 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, full report gates, KVM verification and private checkout cleanup; no artifacts, no APK delivery, no private-source writes.
+Retry reason: prior Run #30 stopped before compilation/tests because Maven Central returned HTTP 429 while resolving the Android Gradle plugin; no source compilation or test result was produced.
+Scope: verify durable first-run existing-debt resumption; synchronous persistence, DEBTS route restoration after saved-state recreation, bilingual explicit completion. Require 779 JVM and 82 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, full report gates, KVM verification and private checkout cleanup; no artifacts, no APK delivery, no private-source writes.
