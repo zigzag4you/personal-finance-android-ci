@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 1acfdf2ff70db98c8967b7daf822db8251151c80
+Run PFLITE read-only verification against private source d1efa68c61271d90c4fe7a88e5c0f0a5fe14f20b
 Source branch: product/pflite-experience-redesign
-Scope: verify first-run multi-currency onboarding against a fresh, isolated encrypted database instead of the pre-seeded Demo dataset. Preserve the existing Demo debt-center fixtures; the onboarding test must not mistake the intentional Demo opening journal for a conflicting user-entered opening journal. Require 782 JVM / 97 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
-The CI workflow inventory gate remains scoped only to this approved source branch (782 JVM / 97 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
+Scope: verify locale-aware monthly trend labels for English and Arabic app configurations. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+The CI workflow inventory gate remains scoped only to this approved source branch (782 JVM / 98 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
