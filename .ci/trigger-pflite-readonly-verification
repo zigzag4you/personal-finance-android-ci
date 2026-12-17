@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source 9d7ec82e1521f446217788577dea1c077d1965cf
-Source branch: fix/pflite-dashboard-preferences-atomic
+Run PFLITE read-only verification against private source 2d8713bfc9e37f693a260fba5509a3e880ef9355
+Source branch: feature/pflite-multi-currency-opening-balances
 Scope: retry exact-SHA verification after adding the isolated branch to the approved read-only CI allowlist, its explicit per-branch inventory case, and contract test; verify atomic Room dashboard reset, insert-if-absent legacy preference migration without overwriting concurrent/newer Room values, batch persistence, save-failure recovery, coroutine cancellation handling, and repository tests.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
