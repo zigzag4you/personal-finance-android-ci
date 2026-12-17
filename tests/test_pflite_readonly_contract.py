@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 
@@ -17,16 +18,19 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
     def test_each_allowlisted_branch_has_its_own_expected_test_inventory(self):
         expected = {
             "feature/pflite-iso4217-currency": (792, 80),
-            "product/pflite-experience-redesign": (780, 90),
+            "product/pflite-experience-redesign": (782, 98),
             "fix/pflite-dashboard-preferences-atomic": (780, 90),
             "feature/pflite-multi-currency-opening-balances": (780, 90),
             "work/pflite-iso4217-integration": (792, 80),
             "work/pflite-profile-currency-backup-hardening": (801, 80),
         }
         for branch, (jvm, android) in expected.items():
-            self.assertIn(f"{branch})", self.workflow)
-            self.assertIn(f"expected_jvm={jvm}", self.workflow)
-            self.assertIn(f"expected_android={android}", self.workflow)
+            match = re.search(
+                rf"(?m)^\\s*{re.escape(branch)}\\)\\s*\\n\\s*expected_jvm=(\\d+)\\s*\\n\\s*expected_android=(\\d+)\\s*\\n",
+                self.workflow,
+            )
+            self.assertIsNotNone(match, f"Missing explicit inventory block for {branch}")
+            self.assertEqual((jvm, android), tuple(map(int, match.groups())), branch)
         self.assertIn('EXPECTED_JVM_CASES: ${{ steps.source.outputs.expected_jvm }}', self.workflow)
         self.assertIn('EXPECTED_ANDROID_CASES: ${{ steps.source.outputs.expected_android }}', self.workflow)
         self.assertIn('expected = int(os.environ["EXPECTED_JVM_CASES"])', self.workflow)
