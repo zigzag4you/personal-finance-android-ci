@@ -1,6 +1,6 @@
-Run PFLITE read-only verification against private source 594213a7b70ec0a082442226a2f3c0bd201cac17
+Run PFLITE read-only verification against private source 79cf9c1fcbcd6555943b9455de9c312559a6f5eb
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: verify debt principal correction remains fully atomic when historical opening replacement insertion fails after old-row supersession has begun; preserve prior debt, opening journal, cash settlements and active historical opening record; retain existing correction/void/backup coverage.
+Scope: verify audited sequential opening-debt correction acceptance while preserving the existing strict import/correction-chain checks, settlement immutability, historical opening consistency, backup validation and rollback coverage.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
