@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 117a82253d7c79c810aca860663d3957dfd7f3a0
+Run PFLITE read-only verification against private source 117f155048c4be83db07d257206639daae953d1d
 Source branch: product/pflite-experience-redesign
-Scope: verify the remaining-bill amount calculation and safe invalid-data handling; recurring-event delete confirmation and the new calendar Android UI acceptance test (including confirmation/cancel/delete and retry affordance); bilingual copy. Require 782 JVM / 99 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+Scope: verify the remaining-bill amount calculation and safe invalid-data handling; recurring-event delete confirmation and cancel/delete behavior; retry affordance after calendar load failure with synchronization-safe UI assertions; bilingual copy. Require 782 JVM / 99 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
 The CI workflow inventory gate is scoped to this approved product branch (782 JVM / 99 Android). The branch-specific contract test asserts this exact inventory. No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
