@@ -1,6 +1,6 @@
 Run PFLITE read-only verification against private source 087a426363addd0b8f2e147428d3431dd7312799
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: verify metadata-only debt editor and settlement-preserving principal correction, including atomic opening-journal reversal/replacement, immutable cash settlement rows, rejected below-settlement corrections, audit rollback and backup round-trip.
+Scope: verify localized metadata editor and settlement-preserving principal correction with corrected 89-case CI inventory, including atomic opening-journal reversal/replacement, immutable cash settlement rows, rejected below-settlement corrections, audit rollback and backup round-trip.
 Require 780 JVM and 89 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
