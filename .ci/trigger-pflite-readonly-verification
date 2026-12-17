@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 9fcda49d88cbe7f04914d1ee5e463e5036af5be5
+Run PFLITE read-only verification against private source d57a416beaad93d7e140285eba614310dd5e1c83
 Source branch: product/pflite-experience-redesign
-Scope: exact current application-code head including debt edit date pickers and three Android UI cases covering confirmation, cancellation, clearing and changed-date ISO conversion. Require 780 JVM and 93 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
+Scope: exact current application-code head including native debt edit date pickers and three Android UI cases. Require 780 JVM and 93 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup. Previous Run #74 failed Android-test Kotlin compilation due unsupported Compose assertion imports; those imports/calls are corrected using the repository's supported semantics APIs.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
