@@ -26,7 +26,7 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         }
         for branch, (jvm, android) in expected.items():
             match = re.search(
-                rf"(?m)^\\s*{re.escape(branch)}\\)\\s*\\n\\s*expected_jvm=(\\d+)\\s*\\n\\s*expected_android=(\\d+)\\s*\\n",
+                rf"(?m)^\s*{re.escape(branch)}\)\s*\n\s*expected_jvm=(\d+)\s*\n\s*expected_android=(\d+)\s*\n",
                 self.workflow,
             )
             self.assertIsNotNone(match, f"Missing explicit inventory block for {branch}")
