@@ -1,6 +1,6 @@
-Run PFLITE read-only verification against private source af645442251ec5dabf6d2fddf67aee7d9df1ba55
+Run PFLITE read-only verification against private source 092d1d3a9a2249d0378328ddecedc59e643de992
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: verify the existing integration test's repeated opening-debt correction chain, including second USER replacement reversal, immutable cash settlement, active historical opening/source fingerprint, journal/audit consistency, and backup snapshot codec round-trip.
+Scope: verify purchases route opens the real expense-entry sheet with valid ledger defaults; communications route filters recurring obligations to INTERNET_PHONE_ID and defaults new obligations to that category; preserve general Bills behavior and existing journal/obligation persistence contracts.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
