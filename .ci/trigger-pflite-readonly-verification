@@ -4,3 +4,4 @@ Runner: ubuntu-24.04
 Scope: preserve superseded voided historical opening amounts after a principal correction, validate active opening history against the corrected principal, preserve live cash settlements, verify corrected debt voiding through its audited correction chain, reject void when live settlements exist, and verify backup codec round-trip.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
+Retry: align workflow guardrail inventory contract before exact-SHA verification
