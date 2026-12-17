@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 638b49049192b4dba6eee55bebbb0626e4cfeba1
+Run PFLITE read-only verification against private source e2ea439766477fffda45c1c331049d73cce1d629
 Source branch: product/pflite-experience-redesign
-Scope: exact current application-code head. Run #75 exposed the correct Material3 day-cell semantics: DatePicker Day sets semantics.text to a verbose date description, not contentDescription. The first follow-up selector was therefore too optimistic. The test now uses onNodeWithText("Friday, December 18, 2026", substring=true), matching the actual semantics.text contract in AndroidX Material3 DatePicker Day. Require 780 JVM and 93 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
-No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
+Scope: exact source head with screen-level Android acceptance for debt metadata edit, opening-principal correction (including persisted reason in replacement journal), and reasoned invalidation. Android instrumentation inventory is now 96; JVM inventory remains 780. Require zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+The CI workflow inventory gate was updated only for this approved source branch (780 JVM / 96 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
