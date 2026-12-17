@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source e2ea439766477fffda45c1c331049d73cce1d629
+Run PFLITE read-only verification against private source f7f1acbeada1364efdf45ce8aa5106002e167118
 Source branch: product/pflite-experience-redesign
-Scope: exact source head with screen-level Android acceptance for debt metadata edit, opening-principal correction (including persisted reason in replacement journal), and reasoned invalidation. Android instrumentation inventory is now 96; JVM inventory remains 780. Require zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
-The CI workflow inventory gate was updated only for this approved source branch (780 JVM / 96 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
+Scope: exact source head with per-account opening-currency selection, separate balanced opening journals by exact currency identity, two new JVM factory tests and one Android first-run acceptance test. Require 782 JVM / 97 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+The CI workflow inventory gate was updated only for this approved source branch (782 JVM / 97 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
