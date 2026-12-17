@@ -1,6 +1,6 @@
-Run PFLITE read-only verification against private source d6592dc5e1251af31651c9850d3bdffece72dc3a
+Run PFLITE read-only verification against private source a78cecf22a582a83826742764634ec1dafdf234b
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
-Scope: exact-head verification of debt metadata-only edit, financial-field and settlement preservation, existing void/retention and backup-restore coverage.
-Require 780 JVM and 87 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, full report gates, KVM verification and private checkout cleanup.
-No artifacts, no APK delivery, no private-source writes. Private source checkout must use PRIVATE_REPO_READ_TOKEN only.
+Scope: verify metadata-only debt editor, Arabic/English resource localization, debt financial-field and journal preservation, existing debt settlement/void and backup restore coverage.
+Require 780 JVM and 87 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
+No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
