@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source 2572e1fcb091f66872f6db10bc0653a5e90a758b
+Run PFLITE read-only verification against private source 92ae3d93dd4f13df7db1e04274bdb5b671a1be61
 Source branch: product/pflite-experience-redesign
-Scope: verify Room as the sole runtime source for dashboard visibility and section-order preferences; migrate legacy SharedPreferences values only when the Room key is absent; verify atomic batch persistence, reset, save-failure recovery, and coroutine cancellation handling.
+Scope: verify Room as the sole runtime source for dashboard visibility and section-order preferences; migrate legacy SharedPreferences values only when the Room key is absent; verify batch persistence, reset, save-failure recovery, coroutine cancellation handling, and repository tests.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
