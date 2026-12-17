@@ -1,6 +1,5 @@
-Run PFLITE read-only verification against private source bb02f8f2e3bf144232d3bf5c5af344d38e47dd3f
+Run PFLITE read-only verification against private source 635ff32bdea609eb3d458e0d4b0be54adbd5841c
 Source branch: product/pflite-experience-redesign
-Runner: ubuntu-24.04
-Scope: verify purchases route opens the real expense-entry sheet with valid ledger defaults; communications route filters recurring obligations to INTERNET_PHONE_ID and defaults new obligations to that category; preserve general Bills behavior and existing journal/obligation persistence contracts. Kotlin nullable-snapshot access in filtered occurrence/payment rendering was corrected without changing business logic or test inventory.
+Scope: verify the first-run setup now rethrows CancellationException rather than swallowing coroutine cancellation; preserve durable existing-debt onboarding pending state, setup retries, opening-balance idempotency, editable About persistence, debt multi-currency summaries, purchases and communications routes.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
