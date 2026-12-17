@@ -71,7 +71,7 @@ jobs:
           fi
           source_branch="${branch_line#"$branch_prefix"}"
           case "$source_branch" in
-            feature/pflite-iso4217-currency|product/pflite-experience-redesign|work/pflite-iso4217-integration|work/pflite-profile-currency-backup-hardening) ;;
+            feature/pflite-iso4217-currency|product/pflite-experience-redesign|fix/pflite-dashboard-preferences-atomic|work/pflite-iso4217-integration|work/pflite-profile-currency-backup-hardening) ;;
             *)
               echo "::error::Source branch is not approved for read-only PFLITE verification."
               exit 1
@@ -86,7 +86,7 @@ jobs:
               expected_jvm=792
               expected_android=80
               ;;
-            product/pflite-experience-redesign)
+            product/pflite-experience-redesign|fix/pflite-dashboard-preferences-atomic)
               expected_jvm=780
               expected_android=90
               ;;
