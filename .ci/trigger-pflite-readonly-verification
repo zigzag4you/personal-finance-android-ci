@@ -1,4 +1,4 @@
 Run PFLITE read-only verification against private source 92f33af38042bc5b812cf383c2d64fd6e1ab1a97
 Source branch: product/pflite-experience-redesign
-Scope: exact current-head verification including native debt edit-date picker integration and dedicated Android instrumentation coverage for date confirmation, optional-date cancellation and clearing. Require workflow-pinned 780 JVM and 92 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
+Scope: exact current-head verification including native debt edit-date picker integration and dedicated Android instrumentation coverage for date confirmation, optional-date cancellation and clearing. Require workflow-pinned 780 JVM and 92 Android instrumentation cases (including both newly added date-picker UI tests) with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
