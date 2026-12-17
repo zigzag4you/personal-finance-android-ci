@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source d4d36a7d543aa2f96385e83f42f67baf6de38195
+Run PFLITE read-only verification against private source e17f035cbe6aba5e3aa7056714eabb2422680b7f
 Source branch: product/pflite-experience-redesign
-Scope: verify persisted regional report locale formatting, encrypted Room calendar event codec/repository round-trip and safety bounds, plus the monthly calendar UI route and one-time custom event create/delete flow. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+Scope: verify persisted regional report locale formatting, encrypted Room calendar event codec/repository round-trip and safety bounds, plus native monthly calendar UI route with one-time event create/edit/delete flow. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
 The CI workflow inventory gate remains scoped only to this approved source branch (782 JVM / 98 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
