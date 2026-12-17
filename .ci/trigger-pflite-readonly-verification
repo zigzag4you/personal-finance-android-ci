@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 54911a09e791c233e0dc5aa3993f3170f9f4e7a6
+Run PFLITE read-only verification against private source 087a426363addd0b8f2e147428d3431dd7312799
 Source branch: product/pflite-experience-redesign
 Runner: ubuntu-24.04
 Scope: verify metadata-only debt editor and settlement-preserving principal correction, including atomic opening-journal reversal/replacement, immutable cash settlement rows, rejected below-settlement corrections, audit rollback and backup round-trip.
