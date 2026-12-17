@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source d57a416beaad93d7e140285eba614310dd5e1c83
+Run PFLITE read-only verification against private source 443cc9afcd5b8f4a70b0e902ed52764d9a431956
 Source branch: product/pflite-experience-redesign
-Scope: exact current application-code head including native debt edit date pickers and three Android UI cases. Require 780 JVM and 93 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup. Previous Run #74 failed Android-test Kotlin compilation due unsupported Compose assertion imports; those imports/calls are corrected using the repository's supported semantics APIs.
+Scope: exact current application-code head. Run #75 passed JVM 780/780, lint and APK assembly but failed one Android UI test: the date-picker test queried visible text '18', while Material3 exposes calendar days through accessibility content descriptions. The test now selects Friday, December 18, 2026 through its accessible semantics matcher. Require 780 JVM and 93 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
