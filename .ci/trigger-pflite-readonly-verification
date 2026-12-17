@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source d1efa68c61271d90c4fe7a88e5c0f0a5fe14f20b
+Run PFLITE read-only verification against private source 29cd2adde943cd2851642d69ee2be63e8359e526
 Source branch: product/pflite-experience-redesign
-Scope: verify locale-aware monthly trend labels for English and Arabic app configurations. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+Scope: verify locale-aware monthly trend labels plus persisted report date locale choices (system / en-AE / ar-AE) and localized report date ranges. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
 The CI workflow inventory gate remains scoped only to this approved source branch (782 JVM / 98 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
