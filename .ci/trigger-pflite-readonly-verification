@@ -1,5 +1,4 @@
-Run PFLITE read-only verification against private source 799d70c2d4363fd346c74b35ddbbebee9e7e1006
-Source branch: feature/pflite-multi-currency-opening-balances
-Scope: verify the multi-currency opening-balance factory rejects inconsistent fraction precision for the same ISO currency code, while preserving independently balanced journals per currency and all first-run currency selections. The existing factory test is extended; no test methods are added.
-Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
+Run PFLITE read-only verification against private source 92ae3d93dd4f13df7db1e04274bdb5b671a1be61
+Source branch: product/pflite-experience-redesign
+Scope: exact current-head verification after the latest dashboard preference repository test correction. Require the workflow-pinned 780 JVM and 90 Android instrumentation cases with zero failures/skips, lint, debug app/test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
 No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
