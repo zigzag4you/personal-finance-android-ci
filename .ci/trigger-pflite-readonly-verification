@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 2d8713bfc9e37f693a260fba5509a3e880ef9355
+Run PFLITE read-only verification against private source ffdbe16e8058237d4fdae85bfb8a4cb88b214606
 Source branch: feature/pflite-multi-currency-opening-balances
 Scope: retry exact-SHA verification after adding the isolated branch to the approved read-only CI allowlist, its explicit per-branch inventory case, and contract test; verify atomic Room dashboard reset, insert-if-absent legacy preference migration without overwriting concurrent/newer Room values, batch persistence, save-failure recovery, coroutine cancellation handling, and repository tests.
 Require 780 JVM and 90 Android instrumentation cases, zero failures/skips, lint, app and Android-test APK assembly, complete report gates, Linux KVM verification and private checkout cleanup.
