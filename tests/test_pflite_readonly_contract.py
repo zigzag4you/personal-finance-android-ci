@@ -18,6 +18,7 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         expected = {
             "feature/pflite-iso4217-currency": (792, 80),
             "product/pflite-experience-redesign": (780, 90),
+            "fix/pflite-dashboard-preferences-atomic": (780, 90),
             "work/pflite-iso4217-integration": (792, 80),
             "work/pflite-profile-currency-backup-hardening": (801, 80),
         }
