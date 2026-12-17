@@ -1,4 +1,4 @@
-Run PFLITE read-only verification against private source 19fc0c238f30440cf630622c8107b1e60ff28caf
+Run PFLITE read-only verification against private source b4855dbe5bb794aaa346110a43d029fff903ce39
 Source branch: product/pflite-experience-redesign
-Scope: verify live monthly calendar bill/debt projection plus remaining amount calculation for partially paid recurring obligations; OPEN bills retain expected amount, PARTIALLY_PAID bills subtract recorded payments, and inconsistent overpayments fail closed. Include the existing Room adapter JVM assertions. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
+Scope: verify remaining amount projection for partially paid recurring bills; fail-closed currency/precision/overpayment handling; calendar recurring-event delete confirmation; retry action after calendar load/delete errors; bilingual Arabic/English labels. Require 782 JVM / 98 Android cases, zero failures/skips, lint, debug app/test APK assembly, complete reports, Linux KVM verification and private checkout cleanup.
 The CI workflow inventory gate remains scoped only to this approved source branch (782 JVM / 98 Android). No artifacts, no APK delivery, no private-source writes. Use PRIVATE_REPO_READ_TOKEN only.
