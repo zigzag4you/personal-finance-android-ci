@@ -87,7 +87,7 @@ jobs:
               expected_android=80
               ;;
             product/pflite-experience-redesign)
-              expected_jvm=790
+              expected_jvm=796
               expected_android=102
               ;;
             fix/pflite-dashboard-preferences-atomic)
