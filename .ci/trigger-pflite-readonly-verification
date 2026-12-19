@@ -1,3 +1,2 @@
-Run PFLITE read-only verification against private source bc22bd238d5de08c55364cc468e077762d6108ee
+Run PFLITE read-only verification against private source 50fcd2f587ad9fbf78004a6ef0efc8df19134975
 Source branch: product/pflite-experience-redesign
-Reason: Run #154 confirmed JVM/Lint/APK/KVM gates and isolated the only failure to the test waiting on Compose isDialog semantics. Wait for the picker's explicit tagged AlertDialog surface instead.
