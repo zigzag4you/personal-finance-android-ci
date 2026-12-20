@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source b33300f859087494520b273e995ee7088c94b1b7
+Run PFLITE read-only verification against private source 26c4028fcd27b93df08e4fda092aac551d7f1860
 Source branch: product/pflite-experience-redesign
-Reason: diagnose simple-entry sheet visibility and persisted currency handoff after opening ledger entry
+Reason: verify real simple-entry sheet visibility and BHD currency after replacing inaccessible underlying-button semantics with visible sheet semantics
