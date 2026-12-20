@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pflite-readonly-verification-ubuntu24
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   verify:
