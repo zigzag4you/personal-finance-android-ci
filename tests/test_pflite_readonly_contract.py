@@ -18,7 +18,7 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
     def test_each_allowlisted_branch_has_its_own_expected_test_inventory(self):
         expected = {
             "feature/pflite-iso4217-currency": (792, 80),
-            "product/pflite-experience-redesign": (798, 106),
+            "product/pflite-experience-redesign": (799, 106),
             "fix/pflite-dashboard-preferences-atomic": (780, 90),
             "feature/pflite-multi-currency-opening-balances": (780, 90),
             "work/pflite-iso4217-integration": (792, 80),
@@ -59,6 +59,9 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertIn("-gpu swiftshader_indirect", self.workflow)
         self.assertNotIn("macos-", self.workflow)
         self.assertNotIn("kern.hv_support", self.workflow)
+
+    def test_new_exact_source_run_supersedes_stale_queued_runs(self):
+        self.assertIn("cancel-in-progress: true", self.workflow)
 
     def test_source_pin_is_validated_and_no_fallback_is_defined(self):
         self.assertIn('source_sha="${source_line#"$prefix"}"', self.workflow)
