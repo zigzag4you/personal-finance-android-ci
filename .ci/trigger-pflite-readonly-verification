@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source f49605da096dd4e7f2f830b4357ee0fe36a39b9a
+Run PFLITE read-only verification against private source 489cdd44a0fd4d95240abf1af66b93bea18aa531
 Source branch: product/pflite-experience-redesign
-Reason: Exact-head verification of PFLITE-Q-0082 (Compose cancellation propagation and encrypted Room session-reopen tests) and PFLITE-Q-0083 (Reports state retention and category drilldown callback/navigation wiring). Require 800 JVM and 107 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
+Reason: Verify PFLITE-Q-0084 full FinanceHomeScreen Reports -> category-filtered transaction history -> return integration, including three-month report period retention and selected account propagation. Require 800 JVM and 108 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
