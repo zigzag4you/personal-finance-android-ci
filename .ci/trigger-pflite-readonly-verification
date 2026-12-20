@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 0564211da8181f297a5d04e88a7a8d1db624ebd4
+Run PFLITE read-only verification against private source 0797786d774445b0f2b40c2ab0e67f5113441ef7
 Source branch: product/pflite-experience-redesign
-Reason: retry exact same source after Maven Central HTTP 429; inspect ModalBottomSheet surface first and report launcher state/dialog root count if absent; verify debt/history/bank cancellation propagation; no private-source writes, delivery or public artifacts
+Reason: verify the corrected TransactionHistoryScreen catch block after Run #165 compile failure; verify all debt/history/bank cancellation propagation fixes and the ModalBottomSheet window-tag/launcher-state diagnostic; no private-source writes, delivery or public artifacts
