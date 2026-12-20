@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source aad3ad6433bde0633cb0fa71bc9e1d20c69feea1
+Run PFLITE read-only verification against private source 488c42d790ab5ee29978279f781bfc1d1f73e244
 Source branch: product/pflite-experience-redesign
-Reason: verify ledger launcher is scrolled into view before click and inspect the currency selector using merged semantics so its visible BHD text is asserted correctly. Require all 798 JVM and 106 Android tests, lint, APK assembly, KVM and cleanup gates. No private-source writes, APK delivery or public artifacts.
+Reason: Run #172 proved the selector displays '[Currency · BHD]' but the assertion used assertTextContains with substring=false (exact-match semantics). Enable substring matching explicitly and rerun the full exact-source suite. Require all 798 JVM and 106 Android tests, lint, APK assembly, KVM and cleanup gates. No private-source writes, APK delivery or public artifacts.
