@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source fc88e93398d3faacadc63c0dafe8bf465d46ebf7
+Run PFLITE read-only verification against private source b33300f859087494520b273e995ee7088c94b1b7
 Source branch: product/pflite-experience-redesign
-Reason: capture exact ledger readiness prerequisites after currency preference persistence
+Reason: diagnose simple-entry sheet visibility and persisted currency handoff after opening ledger entry
