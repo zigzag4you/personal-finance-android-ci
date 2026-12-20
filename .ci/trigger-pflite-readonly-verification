@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source eebc5c2ee7c2414a44c4dae2f8894a621852e152
+Run PFLITE read-only verification against private source f49605da096dd4e7f2f830b4357ee0fe36a39b9a
 Source branch: product/pflite-experience-redesign
-Reason: Exact-head verification of app-shell coroutine cancellation propagation (PFLITE-Q-0081). Require 800 JVM and 106 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
+Reason: Exact-head verification of PFLITE-Q-0082 (Compose cancellation propagation and encrypted Room session-reopen tests) and PFLITE-Q-0083 (Reports state retention and category drilldown callback/navigation wiring). Require 800 JVM and 107 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
