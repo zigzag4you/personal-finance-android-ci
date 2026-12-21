@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 32d2f273d8214f5ec5b38fc5a4e930ad2ff8a055
+Run PFLITE read-only verification against private source 72e1165fea7a1c521d4f95c739385883f90d8475
 Source branch: product/pflite-experience-redesign
 Reason: Apply persisted REPORT_FORMAT_LOCALE to recurring obligations, debt center amounts and dates, and shared date-picker presentation while retaining ISO-8601 stored values. Add Android UI coverage proving localized display does not mutate the stored date. Inventory is 803 JVM and 109 Android instrumentation cases; require zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
