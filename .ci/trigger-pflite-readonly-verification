@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source e9ee8a0033b9b31138fefac7e82c7efbb1729556
+Run PFLITE read-only verification against private source c721e19ed9e277159b04a9aa933ac8f412a56525
 Source branch: product/pflite-experience-redesign
-Reason: Re-verify dashboard locale handling after replacing the non-configuration-aware context read with LocalConfiguration, and apply the saved locale to upcoming bill dates and amounts. Require the existing 803 JVM and 108 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
+Reason: Extend the persisted report-format locale to transaction history dates and journal-line amounts, using LocalConfiguration for live configuration changes. Require 803 JVM and 108 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
