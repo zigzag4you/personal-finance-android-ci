@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 14b7c2d4771b23962a8d242382221bde46a2c88a
+Run PFLITE read-only verification against private source d13c72d951fd6f1ced00d708a15afc06f22aa4da
 Source branch: product/pflite-experience-redesign
-Reason: Verify Q0086 backup passphrase zeroization when coroutine cancellation occurs while waiting for the session mutex, and the expanded first-run draft recovery test proving independent USD wallet and BHD bank currencies survive encrypted database session restart. Also re-run Q0085 boot recovery and the complete existing suite. Require 803 JVM and 108 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
+Reason: Verify the saved report date/number locale is applied to dashboard monetary totals, category amounts, recent-entry dates and upcoming bill due dates. Require the existing 803 JVM and 108 Android instrumentation cases, zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. No private-source writes, APK delivery or public artifacts.
