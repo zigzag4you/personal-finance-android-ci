@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source a0e9f4e39b71021ccc689fc5c89043147ad57ccc
+Run PFLITE read-only verification against private source 6d76f14b42870f8169c9f15fcb3d0f4202cc4ecd
 Source branch: product/pflite-experience-redesign
 Reason: Verify localized first-run opening-date review. The setup review dialog previously displayed the stored ISO date directly even when the persisted REPORT_FORMAT_LOCALE selected Arabic or another locale. It now formats the review-only display with formatReportDate; persisted draft/opening-date values and ledger posting remain ISO-8601. The existing first-run Android UI test now asserts Arabic locale display and absence of the raw ISO string. Inventory remains 803 JVM / 109 Android instrumentation cases; require zero failures/skips, lint, app/test APK assembly, complete reports, Linux KVM and cleanup. Read-only private checkout only; no private-source writes, APK delivery or public artifacts.
