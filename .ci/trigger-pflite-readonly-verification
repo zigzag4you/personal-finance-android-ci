@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 83beaee174d2708e78d8e91cea20cde2970f5f90
+Run PFLITE read-only verification against private source 0f9a0764260ac2ae7d0705c6ef970cf56e6e8874
 Source branch: product/pflite-experience-redesign
-Verification batch: encrypted savings-goal persistence and exact JVM inventory
+Verification batch: encrypted savings-goal persistence with bounded records
