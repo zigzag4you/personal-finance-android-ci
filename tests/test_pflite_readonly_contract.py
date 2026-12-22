@@ -26,7 +26,7 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         }
         for branch, (jvm, android) in expected.items():
             match = re.search(
-                rf"(?m)^\\s*{re.escape(branch)}\\)\\s*\\n\\s*expected_jvm=(\\d+)\\s*\\n\\s*expected_android=(\\d+)\\s*\\n",
+                rf"(?m)^\s*{re.escape(branch)}\)\s*\n\s*expected_jvm=(\d+)\s*\n\s*expected_android=(\d+)\s*\n",
                 self.workflow,
             )
             self.assertIsNotNone(match, f"Missing explicit inventory block for {branch}")
@@ -37,7 +37,7 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertIn('expected = int(os.environ["EXPECTED_ANDROID_CASES"])', self.workflow)
 
     def test_workflow_remains_read_only_and_has_no_delivery_or_upload(self):
-        self.assertIn("permissions:\\n  contents: read", self.workflow)
+        self.assertIn("permissions:\n  contents: read", self.workflow)
         self.assertIn("secrets.PRIVATE_REPO_READ_TOKEN", self.workflow)
         self.assertNotIn("PFLITE_PRIVATE_REPO_WRITE_TOKEN", self.workflow)
         self.assertNotIn("actions/upload-artifact", self.workflow)
