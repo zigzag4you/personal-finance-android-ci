@@ -1,3 +1,3 @@
-Run PFLITE verification against private source 7b5b09a84cd7b1075c85d1fa4f8bba534710ac81.
+Run PFLITE verification against private source ba1bdb7a97a7e4ffb07142131599c015a5d7e390.
 Source branch: product/pflite-experience-redesign
-Scope: retry exact-head verification after run 94 was cancelled before any job step executed; require JVM tests, lint, debug APK and Android test APK assembly, all Android instrumentation with zero failures/skips, Room migration/backup checks, PFLITE application identity validation, and private delivery of APK plus checksum manifest only to delivery/pflite-internal-apk in the private source repository. No artifact upload to this public CI repository.
+Scope: verify the complete current PFLITE source after adding the bilingual in-app feature/change request flow and its Compose instrumentation coverage. Require JVM tests, lint, debug APK and Android test APK assembly, all Android instrumentation with zero failures/skips, Room migration/backup checks, PFLITE application identity validation, and private delivery of APK plus checksum manifest only to delivery/pflite-internal-apk. No artifact upload to this public CI repository.
