@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 5b67c1b5e165566fd02691057fa572fc64555ef3
+Run PFLITE read-only verification against private source 2328c6184cfac92fe5728e28a5eee95f48099876
 Source branch: product/pflite-experience-redesign
-Verification batch: unique obligation edit semantics selector; obligation editor layout and Add/Edit regression coverage; 12-month 96-movement demo history; JVM inventory 813; Android inventory 113
+Verification batch: unique obligation edit semantics selector; Add/Edit editor regression coverage; 12-month 96-movement demo ledger; four persistent savings goals with Real-profile isolation; JVM inventory 813; Android inventory 113
