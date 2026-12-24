@@ -1,3 +1,4 @@
 Run PFLITE read-only verification against private source f7542f04d76fcbfd5f7766d337630428dac0f826
 Source branch: product/pflite-experience-redesign
 Verification batch: recurring-obligation editor layout regression tests; 12-month 96-movement demo history; configuration-aware Settings strings; JVM inventory 813; Android inventory 113
+Verification attempt: 2
