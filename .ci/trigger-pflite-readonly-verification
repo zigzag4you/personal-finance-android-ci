@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source bd6219a90bba8e2ae8ef211170238fce89387dc9
+Run PFLITE read-only verification against private source 5b67c1b5e165566fd02691057fa572fc64555ef3
 Source branch: product/pflite-experience-redesign
-Verification batch: fix Compose test API compilation using stable semantics tags; obligation editor layout and Add/Edit regression coverage; 12-month 96-movement demo history; JVM inventory 813; Android inventory 113
+Verification batch: unique obligation edit semantics selector; obligation editor layout and Add/Edit regression coverage; 12-month 96-movement demo history; JVM inventory 813; Android inventory 113
