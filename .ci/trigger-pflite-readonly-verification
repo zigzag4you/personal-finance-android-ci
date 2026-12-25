@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source ccb28394d5a32e7f10863222f92f6ae41886c44b
+Run PFLITE read-only verification against private source dd7057506f59f9142f7a0317335d540fae2efb37
 Source branch: product/pflite-experience-redesign
-Verification batch: obligation editor fields now scroll independently while Save/Cancel actions remain pinned outside the scroll region; Save has a stable semantics test tag and Add/Edit UI tests target that exact control. Verify exact source SHA; inspect Save-entry/local-validation/repository diagnostics and both Room persistence assertions. No schema, encryption, or privacy changes. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
+Verification batch: remove the invalid explicit import of Compose RowScope/ColumnScope weight extension after exact-SHA compiler error; retain independently scrollable editor fields, pinned Save/Cancel actions, stable Save test tag, and Add/Edit persistence assertions. Verify exact source SHA and complete JVM/lint/APK build before Android instrumentation. If build passes, inspect both Room persistence assertions and save diagnostics. No schema, encryption, or privacy changes. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
 CI inventory correction: workflow and CI control contract expect 817 JVM tests and 118 Android tests for this exact source SHA.
 CI control contract aligned with workflow inventory.
