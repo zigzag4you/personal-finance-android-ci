@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source 33594bbbadbe44ccb6a28ae50c1a3f574de91c08
+Run PFLITE read-only verification against private source 66547d5861480019a99e1a42f16815157116a79c
 Source branch: product/pflite-experience-redesign
-Verification batch: add privacy-safe Android log diagnostics for obligation save rejection/exception, to distinguish repository validation from DAO/runtime failure; no schema, encryption, or privacy changes. Verify exact source SHA. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
+Verification batch: instrument editor save-button entry and local form validation outcomes; previous run #254 had no PFLITE_OBLIGATION_SAVE log lines, indicating repository save callback was not observed. Logs contain only validation booleans, no financial values or personal data. No schema, encryption, or privacy changes. Verify exact source SHA. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
 CI inventory correction: workflow and CI control contract expect 817 JVM tests and 118 Android tests for this exact source SHA.
 CI control contract aligned with workflow inventory.
