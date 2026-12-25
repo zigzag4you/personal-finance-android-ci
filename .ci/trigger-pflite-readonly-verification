@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 452ab14a1bc146a2cbedc61f9c6cc0b8e8cc64dd
+Run PFLITE read-only verification against private source ce5a59ab9c8e196d4ef4da5ad325bbb7c9f75810
 Source branch: product/pflite-experience-redesign
-Verification batch: retain full API35 suite (817 JVM / 119 Android) and add API29 Android 10 x86_64 targeted instrumentation for all six PfliteObligationsScreenUiTest methods; capture API29 logcat and enforce six-case zero-failure report gate. Public CI contract tests validate workflow. Read-only private checkout; no artifacts, delivery, or private source writes.
+Verification batch: retain full API35 suite (817 JVM / 119 Android) and add API29 Android 10 x86_64 targeted instrumentation for all six PfliteObligationsScreenUiTest methods; capture API29 logcat and enforce six-case zero-failure report gate. Source change removes duplicate initial ModalBottomSheet.show() effects and reopens only after explicit Keep editing; this is a race-risk correction, not yet a proven explanation of the user's physical-device crash. Read-only private checkout; no artifacts, delivery, or private source writes.
