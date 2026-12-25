@@ -60,6 +60,18 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertNotIn("macos-", self.workflow)
         self.assertNotIn("kern.hv_support", self.workflow)
 
+    def test_android_10_obligation_regression_suite_is_pinned_and_report_gated(self):
+        self.assertIn("Run targeted obligation editor tests on Android 10 API 29", self.workflow)
+        self.assertIn("api-level: 29", self.workflow)
+        self.assertIn("target: default", self.workflow)
+        self.assertIn("arch: x86_64", self.workflow)
+        self.assertIn("PfliteObligationsScreenUiTest", self.workflow)
+        self.assertIn("Require all six obligation editor tests on Android 10", self.workflow)
+        self.assertIn("total != 6 or failed or skipped", self.workflow)
+        self.assertIn("ANDROID10_FAILURE", self.workflow)
+        self.assertIn("FATAL EXCEPTION", self.workflow)
+        self.assertIn('rm -f "$RUNNER_TEMP/pflite-readonly-logcat.txt" "$RUNNER_TEMP/pflite-api29-logcat.txt"', self.workflow)
+
     def test_new_exact_source_run_supersedes_stale_queued_runs(self):
         self.assertIn("cancel-in-progress: true", self.workflow)
 
