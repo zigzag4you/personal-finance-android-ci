@@ -348,6 +348,81 @@ jobs:
               raise SystemExit(f"Expected {expected} Android cases with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
 
+      - name: Run targeted obligation editor tests on Android 10 API 29
+        id: android10
+        timeout-minutes: 55
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 29
+          target: default
+          arch: x86_64
+          cores: 2
+          ram-size: 2048M
+          heap-size: 512M
+          emulator-boot-timeout: 1200
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          working-directory: private-source
+          script: |
+            bash -c 'set +e; rm -rf app/build/outputs/androidTest-results app/build/reports/androidTests; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-api29-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.zigzag4you.personalfinance.PfliteObligationsScreenUiTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
+
+      - name: Emit Android 10 obligation diagnostics
+        if: always() && steps.android10.outcome != 'skipped'
+        working-directory: private-source
+        shell: bash
+        run: |
+          set +e
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          reports = sorted(Path("app/build/outputs/androidTest-results").rglob("*.xml"))
+          print(f"ANDROID10_DIAGNOSTICS reports={len(reports)}")
+          for report in reports:
+              try:
+                  root = ET.parse(report).getroot()
+              except (OSError, ET.ParseError) as exc:
+                  print(f"ANDROID10_REPORT_INVALID {report}: {exc}")
+                  continue
+              for case in root.iter("testcase"):
+                  issue = case.find("failure") or case.find("error")
+                  if issue is not None:
+                      print(f"ANDROID10_FAILURE {case.attrib.get('classname')}.{case.attrib.get('name')}: {issue.attrib.get('message', '')}")
+                      print((issue.text or '')[:5000])
+          PY
+          if [ -f "$RUNNER_TEMP/pflite-api29-logcat.txt" ]; then
+            echo "ANDROID10_LOGCAT_BEGIN"
+            grep -E 'FATAL EXCEPTION|AndroidRuntime|SQLiteLog|Room|AssertionError|Exception|Caused by|E/|F/' "$RUNNER_TEMP/pflite-api29-logcat.txt" | tail -n 200 || true
+            echo "ANDROID10_LOGCAT_END"
+          fi
+
+      - name: Require all six obligation editor tests on Android 10
+        if: always() && steps.android10.outcome != 'skipped'
+        working-directory: private-source
+        shell: bash
+        env:
+          ANDROID10_STEP_OUTCOME: ${{ steps.android10.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, xml.etree.ElementTree as ET
+          if os.environ.get("ANDROID10_STEP_OUTCOME") != "success":
+              raise SystemExit("Android 10 obligation instrumentation did not succeed.")
+          reports = sorted(Path("app/build/outputs/androidTest-results").rglob("*.xml"))
+          if not reports:
+              raise SystemExit("No Android 10 obligation JUnit report was produced.")
+          total = failed = skipped = 0
+          for report in reports:
+              root = ET.parse(report).getroot()
+              for case in root.iter("testcase"):
+                  total += 1
+                  skipped += case.find("skipped") is not None
+                  failed += case.find("failure") is not None or case.find("error") is not None
+          print(f"PFLITE_ANDROID10_OBLIGATIONS total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
+          if total != 6 or failed or skipped:
+              raise SystemExit(f"Expected 6 Android 10 obligation tests with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
+          PY
+
       - name: Remove private checkout and source-bearing build state
         if: always()
         shell: bash
@@ -355,4 +430,4 @@ jobs:
           set +x
           rm -rf "$GITHUB_WORKSPACE/private-source"
           rm -rf "$HOME/.gradle/caches" "$HOME/.gradle/daemon" "$HOME/.gradle/native" "$HOME/.gradle/notifications" "$HOME/.gradle/wrapper"
-          rm -f "$RUNNER_TEMP/pflite-readonly-logcat.txt"
+          rm -f "$RUNNER_TEMP/pflite-readonly-logcat.txt" "$RUNNER_TEMP/pflite-api29-logcat.txt"
