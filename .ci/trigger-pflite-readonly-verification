@@ -1,3 +1,3 @@
 Run PFLITE read-only verification against private source 452ab14a1bc146a2cbedc61f9c6cc0b8e8cc64dd
 Source branch: product/pflite-experience-redesign
-Verification batch: fix forecast route call to load Room coverage and locale after adding the coverage disclosure. Require public control tests, exact private source checkout, 817 JVM / 119 Android, build, lint, debug APK assembly, KVM instrumentation, complete reports, and cleanup. Read-only verification only; no APK delivery or source publication.
+Verification batch: retain full API35 suite (817 JVM / 119 Android) and add API29 Android 10 x86_64 targeted instrumentation for all six PfliteObligationsScreenUiTest methods; capture API29 logcat and enforce six-case zero-failure report gate. Public CI contract tests validate workflow. Read-only private checkout; no artifacts, delivery, or private source writes.
