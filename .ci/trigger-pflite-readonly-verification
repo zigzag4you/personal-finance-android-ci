@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source 02fca39430b4f39646616178629d8d5fd0f1960e
+Run PFLITE read-only verification against private source 99f6850c7f7016ca93043d2f4fe938275b0b46e3
 Source branch: product/pflite-experience-redesign
-Verification batch: disable obligation Add while workspace data is loading; make Android lifecycle tests wait for completed workspace loading; verify edited filtered obligation by persisted title without assuming DAO order; isolated Demo database only; expected JVM inventory 817; Android inventory 118.
+Verification batch: add bounded UI diagnostics to Add/Edit persistence tests. After Save, wait for either persisted Room state or a visible validation/action error, then fail with an explicit assertion if no row was persisted. This identifies whether the editor is rejecting input or repository persistence is failing. Demo DB only; no production schema/security changes; expected JVM 817; Android 118.
 CI inventory correction: workflow and CI control contract expect 817 JVM tests and 118 Android tests for this exact source SHA.
 CI control contract aligned with workflow inventory: 817 JVM, 118 Android.
