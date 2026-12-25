@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source dd7057506f59f9142f7a0317335d540fae2efb37
+Run PFLITE read-only verification against private source b0f955befe6406da8195dcebd470d113945ccc28
 Source branch: product/pflite-experience-redesign
-Verification batch: remove the invalid explicit import of Compose RowScope/ColumnScope weight extension after exact-SHA compiler error; retain independently scrollable editor fields, pinned Save/Cancel actions, stable Save test tag, and Add/Edit persistence assertions. Verify exact source SHA and complete JVM/lint/APK build before Android instrumentation. If build passes, inspect both Room persistence assertions and save diagnostics. No schema, encryption, or privacy changes. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
+Verification batch: make report date-range heading occupy a full row and place previous/next period controls in equal-width buttons beneath it, avoiding the narrow-width squeeze that caused vertical wrapping/clipping. Add a 280dp Compose UI regression case. Also retain the verified obligation editor pinned Save/Cancel layout and Add/Edit persistence coverage. Verify exact source SHA, 817 JVM and 119 Android cases; require full build, Lint, APK assembly, KVM instrumentation and complete reports. No schema, encryption, privacy changes or artifact delivery.
 CI inventory correction: workflow and CI control contract expect 817 JVM tests and 118 Android tests for this exact source SHA.
 CI control contract aligned with workflow inventory.
