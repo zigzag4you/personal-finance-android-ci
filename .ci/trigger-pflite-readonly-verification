@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source ed7f4f7d42599690dfd84cf6940cbe7c3260c50b
+Run PFLITE read-only verification against private source df2f0602fb2278e316717a40ef47f4359b1f77dc
 Source branch: product/pflite-experience-redesign
-Verification batch: forecast presentation localization and internal account-ID display fix. Require public control tests, exact private source checkout, 817 JVM / 119 Android (inventory may change only with reviewed source test changes), build, lint, debug APK assembly, KVM instrumentation, complete reports, and cleanup. Read-only verification only; no APK delivery or source publication.
+Verification batch: forecast coverage disclosure for active recurring obligations, open occurrences, amount-confirmation gaps and outstanding debt positions. Require public control tests, exact private source checkout, 817 JVM / 119 Android unless a reviewed source test inventory change proves otherwise, build, lint, debug APK assembly, KVM instrumentation, complete reports, and cleanup. Read-only verification only; no APK delivery or source publication.
