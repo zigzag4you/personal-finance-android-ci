@@ -1,5 +1,5 @@
-Run PFLITE read-only verification against private source 0d48d7f0e402099613c8c928424e65415028ba00
+Run PFLITE read-only verification against private source 33594bbbadbe44ccb6a28ae50c1a3f574de91c08
 Source branch: product/pflite-experience-redesign
-Verification batch: surface repository validation/action errors inside the recurring-obligation editor so users can see why Save did not complete; no schema, encryption, or privacy changes. Verify exact source SHA. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
+Verification batch: add privacy-safe Android log diagnostics for obligation save rejection/exception, to distinguish repository validation from DAO/runtime failure; no schema, encryption, or privacy changes. Verify exact source SHA. Demo DB only; no artifact delivery; expected JVM 817; Android 118.
 CI inventory correction: workflow and CI control contract expect 817 JVM tests and 118 Android tests for this exact source SHA.
-CI control contract aligned with workflow inventory: 817 JVM, 118 Android.
+CI control contract aligned with workflow inventory.
