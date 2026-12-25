@@ -1,3 +1,4 @@
 Run PFLITE read-only verification against private source 1ee61049d17331022d263fe6c24fe6e62d2cfaa2
 Source branch: product/pflite-experience-redesign
 Verification batch: compose-observed device locale for budget period; extract monthly budget usage projector; include only matching month, expense account and debit postings; exclude foreign currencies without implicit FX; reject arithmetic overflow; four new JVM tests; expected JVM inventory 817; Android inventory 114
+CI inventory correction: workflow expects 817 JVM tests and 114 Android tests for this exact source SHA.
