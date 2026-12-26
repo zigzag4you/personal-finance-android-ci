@@ -1,3 +1,2 @@
-Run PFLITE read-only verification against private source eff4cb66b3a5fee91d5427c8c19beb95fa2f3819
+Run PFLITE read-only verification against private source bd96600f88dfb3d9c27aaedc03eac7a160ac3353
 Source branch: product/pflite-experience-redesign
-Verification batch: correct the previous instrumentation test compilation error by using the Compose test rule's supported single-node matcher scoped to visible result descendants. Then verify exact source SHA, JVM 817/817, Android API35 125/125, API29 obligations 6/6, lint, debug APK assembly, KVM, complete reports and cleanup. This batch is test-only; after it completes, resume product implementation rather than expanding test-only work. No APK delivery.
