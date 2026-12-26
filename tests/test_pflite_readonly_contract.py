@@ -81,6 +81,8 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertIn('ref: ${{ steps.source.outputs.branch }}', self.workflow)
         self.assertIn('EXPECTED_SOURCE_SHA: ${{ steps.source.outputs.sha }}', self.workflow)
         self.assertIn('actual_sha="$(git rev-parse HEAD)"', self.workflow)
+        self.assertIn('ref: ${{ steps.source.outputs.branch }}', self.workflow)
+        self.assertIn('EXPECTED_SOURCE_SHA: ${{ steps.source.outputs.sha }}', self.workflow)
         self.assertNotIn("default_branch", self.workflow)
         self.assertNotIn("fallback", self.workflow.lower())
 
