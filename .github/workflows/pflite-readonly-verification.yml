@@ -136,8 +136,8 @@ jobs:
           EXPECTED_SOURCE_BRANCH: ${{ steps.source.outputs.branch }}
         run: |
           set -euo pipefail
-          actual_sha="$(git rev-parse HEAD | tr -d "\\r\\n")"
-          expected_sha="$(printf "%s" "$EXPECTED_SOURCE_SHA" | tr -d "\\r\\n")"
+          actual_sha="$(git rev-parse HEAD)"
+          expected_sha="$EXPECTED_SOURCE_SHA"
           echo "Private checkout HEAD: $actual_sha"
           echo "Expected pinned source SHA: $expected_sha"
           if [ "$actual_sha" != "$expected_sha" ]; then
