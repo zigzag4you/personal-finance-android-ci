@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source 7192ce651313c60beed45583f4cd136d915e6e64
+Run PFLITE read-only verification against private source eff4cb66b3a5fee91d5427c8c19beb95fa2f3819
 Source branch: product/pflite-experience-redesign
-Verification batch: fix local-search UI regression assertions by scoping text matches to visible descendants of the tagged result list, excluding the query field and allowing repeated result text. Preserve production search behavior, profile isolation, schema, encryption and accounting semantics. Require exact-SHA verification, JVM 817/817, Android API35 125/125, API29 obligations 6/6, lint, debug APK assembly, KVM, complete reports and cleanup. No APK delivery.
+Verification batch: correct the previous instrumentation test compilation error by using the Compose test rule's supported single-node matcher scoped to visible result descendants. Then verify exact source SHA, JVM 817/817, Android API35 125/125, API29 obligations 6/6, lint, debug APK assembly, KVM, complete reports and cleanup. This batch is test-only; after it completes, resume product implementation rather than expanding test-only work. No APK delivery.
