@@ -78,7 +78,9 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
     def test_source_pin_is_validated_and_no_fallback_is_defined(self):
         self.assertIn('source_sha="${source_line#"$prefix"}"', self.workflow)
         self.assertIn('if [ "${#source_sha}" -ne 40 ]', self.workflow)
-        self.assertIn('ref: ${{ steps.source.outputs.sha }}', self.workflow)
+        self.assertIn('ref: ${{ steps.source.outputs.branch }}', self.workflow)
+        self.assertIn('EXPECTED_SOURCE_SHA: ${{ steps.source.outputs.sha }}', self.workflow)
+        self.assertIn('actual_sha="$(git rev-parse HEAD)"', self.workflow)
         self.assertNotIn("default_branch", self.workflow)
         self.assertNotIn("fallback", self.workflow.lower())
 
