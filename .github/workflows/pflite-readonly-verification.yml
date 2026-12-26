@@ -88,7 +88,7 @@ jobs:
               ;;
             product/pflite-experience-redesign)
               expected_jvm=822
-              expected_android=126
+              expected_android=129
               ;;
             fix/pflite-dashboard-preferences-atomic)
               expected_jvm=780
@@ -398,7 +398,7 @@ jobs:
             echo "ANDROID10_LOGCAT_END"
           fi
 
-      - name: Require all six obligation editor tests on Android 10
+      - name: Require all eight obligation editor tests on Android 10
         if: always() && steps.android10.outcome != 'skipped'
         working-directory: private-source
         shell: bash
@@ -422,8 +422,8 @@ jobs:
                   skipped += case.find("skipped") is not None
                   failed += case.find("failure") is not None or case.find("error") is not None
           print(f"PFLITE_ANDROID10_OBLIGATIONS total={total} failed={failed} skipped={skipped} passed={total-failed-skipped}")
-          if total != 6 or failed or skipped:
-              raise SystemExit(f"Expected 6 Android 10 obligation tests with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
+          if total != 8 or failed or skipped:
+              raise SystemExit(f"Expected 8 Android 10 obligation tests with zero failures/skips; got total={total}, failed={failed}, skipped={skipped}.")
           PY
 
       - name: Remove private checkout and source-bearing build state
