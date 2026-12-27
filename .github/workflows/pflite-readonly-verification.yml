@@ -281,7 +281,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
           script: |
-            bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
+            bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E PFLITE_ACTIVITY_READINESS:V > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
 
       - name: Emit Android instrumentation diagnostics before cleanup
         if: always() && steps.android.outcome != 'skipped'
@@ -319,7 +319,7 @@ jobs:
           PY
           if [ -f "$RUNNER_TEMP/pflite-readonly-logcat.txt" ]; then
             echo "ANDROID_LOGCAT_DIAGNOSTICS_BEGIN"
-            grep -E 'FATAL EXCEPTION|AndroidRuntime|SQLiteLog|Room|AssertionError|Exception|Caused by|E/|F/' "$RUNNER_TEMP/pflite-readonly-logcat.txt" | tail -n 160 || true
+            grep -E 'FATAL EXCEPTION|AndroidRuntime|SQLiteLog|Room|PFLITE_ACTIVITY_READINESS|AssertionError|Exception|Caused by|E/|F/' "$RUNNER_TEMP/pflite-readonly-logcat.txt" | tail -n 160 || true
             echo "ANDROID_LOGCAT_DIAGNOSTICS_END"
           else
             echo "No filtered Android logcat file was produced."
@@ -371,7 +371,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
           script: |
-            bash -c 'set +e; rm -rf app/build/outputs/androidTest-results app/build/reports/androidTests; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E > "$RUNNER_TEMP/pflite-api29-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.zigzag4you.personalfinance.PfliteObligationsScreenUiTest,com.zigzag4you.personalfinance.MainActivityObligationsIntegrationTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
+            bash -c 'set +e; rm -rf app/build/outputs/androidTest-results app/build/reports/androidTests; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E PFLITE_ACTIVITY_READINESS:V > "$RUNNER_TEMP/pflite-api29-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.zigzag4you.personalfinance.PfliteObligationsScreenUiTest,com.zigzag4you.personalfinance.MainActivityObligationsIntegrationTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
 
       - name: Emit Android 10 obligation diagnostics
         if: always() && steps.android10.outcome != 'skipped'
@@ -398,7 +398,7 @@ jobs:
           PY
           if [ -f "$RUNNER_TEMP/pflite-api29-logcat.txt" ]; then
             echo "ANDROID10_LOGCAT_BEGIN"
-            grep -E 'FATAL EXCEPTION|AndroidRuntime|SQLiteLog|Room|AssertionError|Exception|Caused by|E/|F/' "$RUNNER_TEMP/pflite-api29-logcat.txt" | tail -n 200 || true
+            grep -E 'FATAL EXCEPTION|AndroidRuntime|SQLiteLog|Room|PFLITE_ACTIVITY_READINESS|AssertionError|Exception|Caused by|E/|F/' "$RUNNER_TEMP/pflite-api29-logcat.txt" | tail -n 200 || true
             echo "ANDROID10_LOGCAT_END"
           fi
 
