@@ -1,3 +1,3 @@
-Run PFLITE read-only verification against private source a1fad24298003f9fcdd918fc09d5395ecf549579
-Source branch: product/pflite-experience-redesign
-Verification revision: 7
+Run PFLITE read-only verification against private source c640a437b879975cae1f7a013555b837428dc947
+Source branch: fix/pflite-obligations-activity-integration
+Verification revision: 8
