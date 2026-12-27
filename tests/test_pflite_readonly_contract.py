@@ -72,6 +72,8 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertIn("total != 9 or failed or skipped", self.workflow)
         self.assertIn("ANDROID10_FAILURE", self.workflow)
         self.assertIn("FATAL EXCEPTION", self.workflow)
+        self.assertIn("PFLITE_ACTIVITY_READINESS:V", self.workflow)
+        self.assertIn("PFLITE_ACTIVITY_READINESS", self.workflow)
         self.assertIn('rm -f "$RUNNER_TEMP/pflite-readonly-logcat.txt" "$RUNNER_TEMP/pflite-api29-logcat.txt"', self.workflow)
 
     def test_new_exact_source_run_supersedes_stale_queued_runs(self):
