@@ -281,7 +281,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: private-source
           script: |
-            bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E PFLITE_ACTIVITY_READINESS:V > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
+            bash -c 'set +e; adb logcat -c; adb logcat -v time -s AndroidJUnitRunner:I TestRunner:I AndroidRuntime:E ActivityManager:E SQLiteLog:E Room:E PFLITE_ACTIVITY_READINESS:V PFLITE_OBLIGATION_SAVE:E > "$RUNNER_TEMP/pflite-readonly-logcat.txt" 2>&1 & logcat_pid=$!; bash ./gradlew :app:connectedDebugAndroidTest --no-daemon --no-build-cache --stacktrace --info --console=plain; gradle_status=$?; kill "$logcat_pid" 2>/dev/null || true; wait "$logcat_pid" 2>/dev/null || true; exit "$gradle_status"'
 
       - name: Emit Android instrumentation diagnostics before cleanup
         if: always() && steps.android.outcome != 'skipped'
