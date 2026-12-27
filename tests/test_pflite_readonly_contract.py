@@ -19,6 +19,7 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         expected = {
             "feature/pflite-iso4217-currency": (792, 80),
             "product/pflite-experience-redesign": (825, 129),
+            "fix/pflite-obligations-activity-integration": (825, 130),
             "fix/pflite-dashboard-preferences-atomic": (780, 90),
             "feature/pflite-multi-currency-opening-balances": (780, 90),
             "work/pflite-iso4217-integration": (792, 80),
@@ -66,8 +67,9 @@ class PfliteReadonlyWorkflowContractTests(unittest.TestCase):
         self.assertIn("target: default", self.workflow)
         self.assertIn("arch: x86_64", self.workflow)
         self.assertIn("PfliteObligationsScreenUiTest", self.workflow)
-        self.assertIn("Require all eight obligation editor tests on Android 10", self.workflow)
-        self.assertIn("total != 8 or failed or skipped", self.workflow)
+        self.assertIn("MainActivityObligationsIntegrationTest", self.workflow)
+        self.assertIn("Require all nine obligation Activity and editor tests on Android 10", self.workflow)
+        self.assertIn("total != 9 or failed or skipped", self.workflow)
         self.assertIn("ANDROID10_FAILURE", self.workflow)
         self.assertIn("FATAL EXCEPTION", self.workflow)
         self.assertIn('rm -f "$RUNNER_TEMP/pflite-readonly-logcat.txt" "$RUNNER_TEMP/pflite-api29-logcat.txt"', self.workflow)
